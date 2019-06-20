@@ -27,7 +27,7 @@ The last sentence says we can export not only declarable classes, but also angul
 export class AppRoutingModule { }
 ```
 
-Why can we use have the following in the template app.component.html:
+Why can we have `routerLink` in the following template file app.component.html:
 ```html
 <a routerLink="/">Home</a>
 ```
