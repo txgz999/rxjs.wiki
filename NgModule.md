@@ -1,0 +1,38 @@
+### 2/11/2019 NgModule
+A angular module file, like the app.module.ts file created by CLI contains both import and imports, which is a little confusing to new comers. Import is a javascript module feature and it is needed when we want to use symbols in other javascript module files, and it tells where these symbols are. That app.module.ts file, as well as each component file like app.component.ts, are all javascript modules, and thus they use import to refer to symbols in other javascript module files. Only after importing these symbols, we use them inside these javascript module files. Then what is imports for? According to https://stackoverflow.com/questions/39062930:
+> imports makes the exported declarations of other modules available in the current module.
+Other critical concepts regarding NgModule are also explained well there:
+> declarations are to make directives (including components and pipes) from the current module available to other directives in the current module. Selectors of directives, components or pipes are only matched against the HTML if they are declared or imported.
+
+> providers are to make services and values known to DI. They are added to the root scope and they are injected to other services or directives that have them as dependency.
+
+> exports makes the components, directives, and pipes available in modules that add this module to imports.
+
+For more explanation, see https://angular.io/guide/ngmodule-vs-jsmodule and https://angular.io/guide/ngmodule-faq.
+> What classes should I add to the declarations array? Add declarable classes—components, directives, and pipes—to a declarations list. Declare these classes in exactly one module of the application. Declare them in a module if they belong to that particular module.
+
+> What is a declarable? Declarables are the class types—components, directives, and pipes—that you can add to a module's declarations list. They're the only classes that you can add to declarations.
+
+> What should I import? Import NgModules whose public (exported) declarable classes you need to reference in this module's component templates.
+
+Notice the last statement. The import is for component template to use only, it does not affect the code in the component class file.
+> What should I export? Export declarable classes that components in other NgModules are able to reference in their templates. You can export any declarable class—components, directives, and pipes—whether it's declared in this NgModule or in an imported NgModule. You can re-export entire imported NgModules, which effectively re-exports all of their exported classes. An NgModule can even export a module that it doesn't import.
+
+The last sentence says we can export not only declarable classes, but also angular modules, and what that means.
+```js
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }
+```
+
+Why can we use have the following in the template app.component.html:
+```html
+<a routerLink="/">Home</a>
+```
+That is because AppModules imports AppRoutingModule, which has RouterModule in its exports array, and thus be able to use all declarable classes in the declaration array of RouterModule, include the directive RouterLink (see https://angular.io/api/router/RouterLink):
+* RouterLink is in the declarations array of RouterModule
+* AppRoutingModule exports RouterModule
+* AppModule imports AppRoutingModule
+
