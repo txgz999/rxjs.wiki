@@ -18,7 +18,7 @@ For more explanation, see https://angular.io/guide/ngmodule-vs-jsmodule and http
 Notice the last statement. The import is for component template to use only, it does not affect the code in the component class file.
 > What should I export? Export declarable classes that components in other NgModules are able to reference in their templates. You can export any declarable class—components, directives, and pipes—whether it's declared in this NgModule or in an imported NgModule. You can re-export entire imported NgModules, which effectively re-exports all of their exported classes. An NgModule can even export a module that it doesn't import.
 
-The last sentence says we can export not only declarable classes, but also angular modules, and what that means.
+The last sentence says we can export not only declarable classes, but also Angular modules, and what does that means? Take the following module as an example:
 ```js
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
