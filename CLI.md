@@ -77,3 +77,48 @@ export class AppComponent {
   title = 'my-first-app';
 }
 ```
+
+=====Examine External Symbols in main.ts=====
+Let us examine external symbols in main.ts
+```javascript
+import { enableProdMode } from '@angular/core';
+import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+
+import { AppModule } from './app/app.module';
+import { environment } from './environments/environment';
+
+if (environment.production) {
+  enableProdMode();
+}
+
+platformBrowserDynamic().bootstrapModule(AppModule)
+  .catch(err => console.error(err));
+```
+It contains the following external symbols:
+* environment: object
+* enableProdMode: function
+* platformBrowserDynamic: function
+* AppModule: class
+* console
+The first 4 are available to use because of the use of `import`, but the last one is not `import`ed. How come we can just use it? See the explanation in https://www.typescriptlang.org/docs/handbook/tsconfig-json.html:
+> By default all visible “@types” packages are included in your compilation. Packages in node_modules/@types of any enclosing folder are considered visible; specifically, that means packages within ./node_modules/@types/, ../node_modules/@types/, ../../node_modules/@types/, and so on.
+
+> If typeRoots is specified, only packages under typeRoots will be included. 
+
+In our project generated from CLI, the angular.json has the folloing line:
+```json
+"tsConfig": "src/tsconfig.app.json",
+```
+and the file src/tsconfig.app.json extends from tsconfig.json:
+```json
+  "extends": "../tsconfig.json",
+```
+and the tsconfig.json contains the following line
+```json
+"typeRoots": [ "node_modules/@types" ],
+```
+Therefore the object `console` defined in node_modules/@types/node/index.d.ts can be just used without the need of `import`.
+```javascript
+declare var console: Console;
+```
+
