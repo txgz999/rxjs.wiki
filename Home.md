@@ -1,2 +1,2 @@
 * https://angular.io/guide/
-* http://ebooks.syncfusion.com/downloads/angular-succinctly/angular-succinctly.pdf?AWSAccessKeyId=AKIAI3HOYFDJLLWDMZSA&Expires=1561125649&Signature=0xAsHneT7qwb6enUouvTFCZizGE%3D
+* http://ebooks.syncfusion.com/downloads/angular-succinctly/angular-succinctly.pdf
