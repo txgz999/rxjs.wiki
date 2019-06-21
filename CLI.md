@@ -78,7 +78,7 @@ export class AppComponent {
 }
 ```
 
-=====Examine External Symbols in main.ts=====
+### Examine External Symbols in main.ts
 Let us examine external symbols in main.ts
 ```javascript
 import { enableProdMode } from '@angular/core';
