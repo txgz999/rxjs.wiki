@@ -29,7 +29,7 @@ The page to display on the web site comes from the "index" file, but it is not a
 </html>
 ``` 
 "main" is a typescript file that Angular can execute to convert the `app-root` tag to DOM elements. The way it does that is this "main" file bootstraps a NgModule class `AppModule`:
-```javascript
+```tsx
 import { enableProdMode } from '@angular/core';
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
 
