@@ -44,7 +44,7 @@ platformBrowserDynamic().bootstrapModule(AppModule)
   .catch(err => console.error(err));
 ```
 and the bootstrap module `AppModule` bootstraps component `AppComponent`:
-```javascript
+```tsx
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
 
@@ -65,7 +65,7 @@ import { AppComponent } from './app.component';
 export class AppModule { }
 ```
 Then the bootstrap component understands that custom tag and can generate DOM elements from it:
-```javascript
+```tsx
 import { Component } from '@angular/core';
 
 @Component({
@@ -80,7 +80,7 @@ export class AppComponent {
 
 ### Examine External Symbols in main.ts
 Let us examine external symbols in main.ts
-```javascript
+```tsx
 import { enableProdMode } from '@angular/core';
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
 
@@ -118,7 +118,7 @@ and the tsconfig.json contains the following line
 "typeRoots": [ "node_modules/@types" ],
 ```
 Therefore the object `console` defined in node_modules/@types/node/index.d.ts can be just used without the need of `import`.
-```javascript
+```tsx
 declare var console: Console;
 ```
 
