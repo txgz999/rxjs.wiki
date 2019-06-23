@@ -1,5 +1,27 @@
+The app.module.ts file created by CLI looks like the following:
+```tsx
+import { BrowserModule } from '@angular/platform-browser';
+import { NgModule } from '@angular/core';
+
+import { AppRoutingModule } from './app-routing.module';
+import { AppComponent } from './app.component';
+
+@NgModule({
+  declarations: [
+    AppComponent
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule
+  ],
+  providers: [],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
+```
+
 ### `import` vs `imports`
-An Angular class file, like the app.module.ts file created by CLI, contains both `import`and `imports` keywords, which is a little confusing to new comers. The `import` is a javascript module feature and is also available in typescript. It is needed when we want to use symbols defined in other javascript module files or other typescript files, and it tells where these symbols defined. That app.module.ts file, as well as each component file like app.component.ts, are all typescript files, and thus they use `import` to refer to symbols defined in other typescript files. Only after importing these symbols, we can use them inside a javascript module file or typescript file. The `imports` is solely an Angular NgModule feature. According to https://stackoverflow.com/questions/39062930:
+An Angular module file, like the code above, contains both `import`and `imports` keywords, which is a little confusing to new comers. The `import` is a javascript module feature and is also available in typescript. It is needed when we want to use symbols defined in other javascript module files or other typescript files, and it tells where these symbols defined. That app.module.ts file, as well as each component file like app.component.ts, are all typescript files, and thus they use `import` to refer to symbols defined in other typescript files. Only after importing these symbols, we can use them inside a javascript module file or typescript file. The `imports` is solely an Angular NgModule feature. According to https://stackoverflow.com/questions/39062930:
 > imports makes the exported declarations of other modules available in the current module.
 
 ### Elements in a NgModule
