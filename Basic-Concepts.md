@@ -1,6 +1,8 @@
-### 2/11/2019 NgModule
-An Angular module file, like the app.module.ts file created by CLI, contains both import and imports, which is a little confusing to new comers. Import is a javascript module feature and it is needed when we want to use symbols defined in other javascript module files, and it tells where these symbols are. That app.module.ts file, as well as each component file like app.component.ts, are all javascript modules, and thus they use import to refer to symbols defined in other javascript module files. Only after importing these symbols, we can use them inside a javascript module file. Then what is imports for? According to https://stackoverflow.com/questions/39062930:
+### `import` vs `imports`
+An Angular class file, like the app.module.ts file created by CLI, contains both `import`and `imports` keywords, which is a little confusing to new comers. The `import` is a javascript module feature and is also available in typescript. It is needed when we want to use symbols defined in other javascript module files or other typescript files, and it tells where these symbols defined. That app.module.ts file, as well as each component file like app.component.ts, are all typescript files, and thus they use `import` to refer to symbols defined in other typescript files. Only after importing these symbols, we can use them inside a javascript module file or typescript file. The `imports` is solely an Angular NgModule feature. According to https://stackoverflow.com/questions/39062930:
 > imports makes the exported declarations of other modules available in the current module.
+
+### Elements in a NgModule
 Other critical concepts regarding NgModule are also explained well there:
 > declarations are to make directives (including components and pipes) from the current module available to other directives in the current module. Selectors of directives, components or pipes are only matched against the HTML if they are declared or imported.
 
