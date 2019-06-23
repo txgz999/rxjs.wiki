@@ -11,7 +11,7 @@ The angular.json file contains many important settings for this project:
 "index": "src/index.html",
 "main": "src/main.ts",
 ```
-The page to display on the web site comes from the "index" file, but it is not a regular html file, because it contains a custom tag `app-root`:
+The page to display on the web site comes from the content defined in the "index" file, but that file is not a regular html file, because it contains a custom tag `app-root`:
 ```html
 <!doctype html>
 <html lang="en">
@@ -43,7 +43,7 @@ if (environment.production) {
 platformBrowserDynamic().bootstrapModule(AppModule)
   .catch(err => console.error(err));
 ```
-and the bootstrap module `AppModule` bootstraps component `AppComponent`:
+and the bootstrap module `AppModule` bootstraps a component `AppComponent`:
 ```tsx
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
