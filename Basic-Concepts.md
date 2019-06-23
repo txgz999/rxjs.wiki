@@ -24,8 +24,10 @@ export class AppModule { }
 An Angular module file, like the code above, contains both `import`and `imports` keywords, which is a little confusing to new comers. The `import` is a javascript module feature and is also available in typescript. It is needed when we want to use symbols defined in other javascript module files or other typescript files, and it tells where these symbols defined. That app.module.ts file, as well as each component file like app.component.ts, are all typescript files, and thus they use `import` to refer to symbols defined in other typescript files. Only after importing these symbols, we can use them inside a javascript module file or typescript file. The `imports` is solely an Angular NgModule feature. According to https://stackoverflow.com/questions/39062930:
 > imports makes the exported declarations of other modules available in the current module.
 
-### Elements in a NgModule
-Other critical concepts regarding NgModule are also explained well there:
+Therefore it is used by angular modules and applies to angular modules as well.
+
+### Elements in a Angular Module
+Other critical concepts regarding Angular module are also explained well there:
 > declarations are to make directives (including components and pipes) from the current module available to other directives in the current module. Selectors of directives, components or pipes are only matched against the HTML if they are declared or imported.
 
 > providers are to make services and values known to DI. They are added to the root scope and they are injected to other services or directives that have them as dependency.
