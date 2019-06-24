@@ -100,6 +100,7 @@ It contains the following external symbols:
 * platformBrowserDynamic: function
 * AppModule: class
 * console
+
 The first 4 are available to use because of the use of `import`, but the last one is not `import`ed. How come we can just use it? See the explanation in https://www.typescriptlang.org/docs/handbook/tsconfig-json.html:
 > By default all visible “@types” packages are included in your compilation. Packages in node_modules/@types of any enclosing folder are considered visible; specifically, that means packages within ./node_modules/@types/, ../node_modules/@types/, ../../node_modules/@types/, and so on.
 
