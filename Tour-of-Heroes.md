@@ -6,12 +6,12 @@ Notice what we created using `ng new` is an Angular workspace, which may contain
 
 Use `Input` decorator to members whose values is passed from parent component
 ```html
-    <app-hero-detail [hero]="selectedHero"></app-hero-detail>
+<app-hero-detail [hero]="selectedHero"></app-hero-detail>
 ```
 
 Components should be lean and focused on supporting the view. Components shouldn't fetch or save data directly and they certainly shouldn't knowingly present fake data. They should focus on presenting data and delegate data access to a service.
 
-When you provide the service at the root level, Angular creates a single, shared instance of HeroService and injects into any class that asks for it.
+When you provide the service at the root level, Angular creates a single, shared instance of the service and injects into any class that asks for it.
 
 routerLink vs href
 ```html
