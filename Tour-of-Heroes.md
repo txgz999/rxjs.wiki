@@ -9,7 +9,7 @@ Use `Input` decorator to members whose values is passed from parent component
 <app-hero-detail [hero]="selectedHero"></app-hero-detail>
 ```
 
-Components should be lean and focused on supporting the view. Components shouldn't fetch or save data directly and they certainly shouldn't knowingly present fake data. They should focus on presenting data and delegate data access to a service.
+Components should be lean and focused on supporting the view. Components shouldn't fetch or save data directly. They should focus on presenting data and delegate data access to a service.
 
 When you provide the service at the root level, Angular creates a single, shared instance of the service and injects into any class that asks for it.
 
@@ -19,11 +19,7 @@ routerLink vs href
 vs
 <a href="/heroes">Heroes</a>
 ```
-href is html anchor tag attribute to navigate to another page. Here a new page will be loaded.
-
-RouterLink is used to achieve the same functionality but angular 2 or above are single page applications, where the page should not reload. RouterLink navigates to New Url and the component is rendered in place of routeroutlet without reloading the page.
-
-https://www.quora.com/What-is-the-difference-between-the-href-and-routerLink
+href is html anchor tag attribute to navigate to another page. Here a new page will be loaded. RouterLink is used to achieve the same functionality but angular 2 or above are single page applications, where the page should not reload. RouterLink navigates to new Url and the component is rendered in place of routeroutlet without reloading the page. https://www.quora.com/What-is-the-difference-between-the-href-and-routerLink
 
 https://stackoverflow.com/questions/42677096/what-does-angular-2-hashtags-in-template-mean
 ```html
