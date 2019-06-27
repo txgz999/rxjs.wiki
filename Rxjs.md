@@ -47,8 +47,10 @@ var positions = clicks2.pipe( map( (ev: MouseEvent) => ev.clientX) );
 positions.subscribe(x => console.log(x));
 
 const input = fromEvent(document, 'input')
-.pipe (map(event => (event.target as HTMLTextAreaElement).value),
-filter(value => value.length >= 2))
+.pipe(
+    map(event => (event.target as HTMLTextAreaElement).value),
+    filter(value => value.length >= 2)
+)
 .subscribe(value => {
   console.log('here:' + value)
 });
