@@ -1,0 +1,55 @@
+https://medium.com/@mohandere/rxjs-5-in-5-minutes-1c3b4ed0d8cc
+
+
+```javascript
+
+import { Observable, fromEvent, from } from 'rxjs';
+import { map, filter } from 'rxjs/operators';
+
+var myObservable = Observable.create(function (observer) {
+  observer.next(1);
+  observer.next(2);
+  observer.next(3);
+  setTimeout(() => {
+    observer.next(4);
+    observer.complete();
+  }, 1000);
+});
+
+console.log('just before subscribe');
+myObservable.subscribe({
+  next: x => console.log('got value ' + x),
+  error: err => console.error('something wrong occurred: ' + err),
+  complete: () => console.log('done'),
+});
+console.log('just after subscribe');
+
+// From event
+var clicks = fromEvent(document, 'click'); 
+clicks.subscribe(x => console.log(x));  
+// Results in: 
+// MouseEvent object logged to console every time a click 
+// occurs on the document.
+
+// Converts an array to an Observable
+var array = [10, 20, 30, 60]; 
+var result = from(array); 
+result.subscribe(x => console.log(x));  
+// Results in the following: 
+// 10 20 30 60
+
+// Convert the Promise returned by Fetch to an Observable
+var result1 = from(fetch('http://worldclockapi.com/api/json/est/now'));
+result1.subscribe(x => console.log(x), e => console.error(e));
+
+var clicks2 = fromEvent(document, 'click'); 
+var positions = clicks2.pipe( map( (ev: MouseEvent) => ev.clientX) ); 
+positions.subscribe(x => console.log(x));
+
+const input = fromEvent(document, 'input')
+.pipe (map(event => (event.target as HTMLTextAreaElement).value),
+filter(value => value.length >= 2))
+.subscribe(value => {
+  console.log('here:' + value)
+});
+```
