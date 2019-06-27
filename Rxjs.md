@@ -1,4 +1,4 @@
-https://medium.com/@mohandere/rxjs-5-in-5-minutes-1c3b4ed0d8cc
+Following Mohan Dere’s article, [Rxjs: In 5 minutes!](https://medium.com/@mohandere/rxjs-5-in-5-minutes-1c3b4ed0d8cc)
 
 
 ```javascript
