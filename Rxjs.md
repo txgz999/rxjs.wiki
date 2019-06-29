@@ -110,7 +110,7 @@ result.subscribe(a => console.log(a));
 
 ### Marble Diagram
 
-Rxjs operators are often explained using marble diagram. It was a little confusion to me until I read the James Shvarts' article [Understanding Marble Diagrams for Reactive Streams](https://medium.com/@jshvarts/read-marble-diagrams-like-a-pro-3d72934d3ef5). The important to know is the x-axis means the timeline, from left to right. For example, we can imagine that the origin means 1pm, x=1 means 1:01pm, x=2 means 1:02pm, et al. Therefore an item appears on x=1 means this item emitted from the source stream at 1:01pm, therefore an item is emitted earlier than an item on its right.
+Rxjs operators are often explained using marble diagram. It was a little confusion to me until I read the James Shvarts' article [Understanding Marble Diagrams for Reactive Streams](https://medium.com/@jshvarts/read-marble-diagrams-like-a-pro-3d72934d3ef5). The important to know is the x-axis means the timeline, from left to right (I once thought it means a conveyor belt moving towards right, which makes no sense). For example, we can imagine that the origin means 1pm, x=1 means 1:01pm, x=2 means 1:02pm, et al. Therefore an item appears on x=1 means this item emitted from the source stream at 1:01pm, therefore an item is emitted earlier than an item on its right.
 
 ![](https://rxjs-dev.firebaseapp.com/assets/images/marble-diagrams/merge.png)
 
