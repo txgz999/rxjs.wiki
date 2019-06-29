@@ -83,3 +83,12 @@ let source = from(['Ram', 'Tom', 'Hary']);
 let repeatsource = repeat(source);
 repeatsource.subscribe(a => console.log(a));
 ```
+
+In Rxjs language, an operator takes an option and returns a function, and a function converts an observable to another observable.
+```javascript
+let option = (x: string) => x + x; // an option
+let repeat = map(option); // a function
+let source = from(['Ram', 'Tom', 'Hary']); // an observable
+let repeatsource = repeat(source); // another observable
+repeatsource.subscribe(a => console.log(a));
+```
