@@ -81,5 +81,5 @@ console.log(squaresource);
 let repeat = map((x: string) => x + x);
 let source = from(['Ram', 'Tom', 'Hary']);
 let repeatsource = repeat(source);
-repeatsource.subscribe(a=>console.log(a));
+repeatsource.subscribe(a => console.log(a));
 ```
