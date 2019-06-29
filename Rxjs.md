@@ -60,7 +60,7 @@ const input = fromEvent(document, 'input')
 
 ### Operators
 
-Arithmetic operators, such as addition operator and power operator, apply to numbers and produce new numbers. Similarly string operators, such as concatenation operator, apply to strings and produce new string; logical operators, such as OR and XOR, apply to boolean values and produce new boolean values. Here Rxjs operators apply to observables and produce new observables.
+Arithmetic operators, such as addition operator and power operator, apply to numbers and produce new numbers. Similarly string operators, such as concatenation operator, apply to strings and produce new strings; logical operators, such as OR and XOR, apply to boolean values and produce new boolean values. Here Rxjs operators apply to observables and produce new observables.
 
 Normally Rxjs operator takes a parameter, just like power operator takes one parameter. Roughly speaking, the power operator can be defined as follows:
 ```javascript
@@ -70,7 +70,7 @@ let powerf = (x, n) => {
 };
 let power = n => (x)=>powerf(x, n);
 ```
-Now let's see some similarity between map and power: 
+Now let's observe some similarity between map and power: 
 ```javascript
 let square = power(2);
 let source = 5;
