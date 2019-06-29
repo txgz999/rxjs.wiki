@@ -92,3 +92,19 @@ let source = from(['Ram', 'Tom', 'Hary']); // an observable
 let repeatsource = repeat(source); // another observable
 repeatsource.subscribe(a => console.log(a));
 ```
+
+Function can be combined:
+```javascript
+let source = from(['Ram', 'Tom', 'Hary']);
+let repeat = map((x: string) => x + x);
+let result = countlength(repeat(source));
+result.subscribe(a=>console.log(a));
+```
+Instead of chaining functions, Angular recommends to use pipe:
+```javascript
+let source = from(['Ram', 'Tom', 'Hary']);
+let repeat = map((x: string) => x + x);
+let countlength = map((x:string) => x.length);
+let result = source.pipe(repeat, countlength);
+result.subscribe(a=>console.log(a));
+```
