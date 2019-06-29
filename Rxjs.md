@@ -60,6 +60,6 @@ const input = fromEvent(document, 'input')
 
 ### Operators
 
-Arithmetic operators, such as addition operator and subtraction operator, apply to numbers and produce new numbers. Similarly string operators, such as concatenation operator, apply to strings and produce new string; logical operators, such as OR and XOR, apply to boolean values and produce new boolean values. Here Rxjs operators apply to observables and produce new observables.
+Arithmetic operators, such as addition operator and power operator, apply to numbers and produce new numbers. Similarly string operators, such as concatenation operator, apply to strings and produce new string; logical operators, such as OR and XOR, apply to boolean values and produce new boolean values. Here Rxjs operators apply to observables and produce new observables.
 
-Normally Rxjs operator takes a parameter.
+Normally Rxjs operator takes a parameter, just like power operator takes one parameter.
