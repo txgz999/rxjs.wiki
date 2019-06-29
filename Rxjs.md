@@ -71,3 +71,15 @@ let powerf = (x, n) => {
 let power = n => (x)=>powerf(x, n);
 ```
 Now let's see some similarity between map and power: 
+```javascript
+let square = power(2);
+let source = 5;
+let squaresource = square(source);
+console.log(squaresource);
+```
+```javascript
+let repeat = map((x: string) => x + x);
+let source = from(['Ram', 'Tom', 'Hary']);
+let repeatsource = repeat(source);
+repeatsource.subscribe(a=>console.log(a));
+```
