@@ -65,10 +65,10 @@ Arithmetic operators, such as addition operator and power operator, apply to num
 Normally Rxjs operator takes a parameter, just like power operator takes one parameter. Roughly speaking, the power operator can be defined as follows:
 ```javascript
 let powerf = (x, n) => {
-    if (n==1) return x;
-    else if (n>1) return x * powerf(x, n-1);
+    if (n == 1) return x;
+    else if (n > 1) return x * powerf(x, n-1);
 };
-let power = n => (x)=>powerf(x, n);
+let power = n => (x) => powerf(x, n);
 ```
 Now let's observe some similarity between map and power: 
 ```javascript
