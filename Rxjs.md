@@ -2,9 +2,8 @@
 
 ### Concepts
 
-![](https://raymondhandling.com/wp-content/uploads/2015/03/Belt_conveyor.jpg)
-
 > A stream is a sequence of data elements made available over time. A stream can be thought of as items on a conveyor belt being processed one at a time rather than in large batches. — Wikipedia
+![](https://raymondhandling.com/wp-content/uploads/2015/03/Belt_conveyor.jpg)
 
 ### Examples
 
