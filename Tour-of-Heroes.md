@@ -38,4 +38,4 @@ https://angular.io/tutorial/toh-pt6
 ```html
 <li *ngFor="let hero of heroes$ | async" >
 ```
-The $ is a convention that indicates heroes$ is an Observable, not an array.
+The trailing $ sign is a convention that indicates heroes$ is an Observable, not an array. https://angular.io/guide/rx-library
