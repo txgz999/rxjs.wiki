@@ -127,4 +127,4 @@ Rxjs operators are often explained using marble diagram. It was a little confusi
 
 ![](https://rxjs-dev.firebaseapp.com/assets/images/marble-diagrams/merge.png)
 
-More marble diagrams for Rxjs operators can be found in http://reactivex.io/documentation/operators.html.
+More marble diagrams for Rxjs operators can be found at https://rxjs-dev.firebaseapp.com/api/operators.
