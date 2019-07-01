@@ -1,6 +1,7 @@
 Rxjs: Reactive Extensions for JavaScript
 
 * https://angular.io/guide/rx-library
+* https://malcoded.com/posts/rxjs-for-angular-devs/
 
 ### Concepts
 
