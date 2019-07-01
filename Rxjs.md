@@ -3,6 +3,7 @@ Rxjs: Reactive Extensions for JavaScript
 * https://angular.io/guide/rx-library
 * https://malcoded.com/posts/rxjs-for-angular-devs/
 * https://www.techiediaries.com/angular-rxjs-tutorial/
+* http://www.talkinghightech.com/en/what-is-an-angular-event-emitter/
 
 ### Concepts
 
