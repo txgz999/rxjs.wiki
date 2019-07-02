@@ -129,3 +129,24 @@ Rxjs operators are often explained using marble diagram. It was a little confusi
 ![](https://rxjs-dev.firebaseapp.com/assets/images/marble-diagrams/merge.png)
 
 More marble diagrams for Rxjs operators can be found at https://rxjs-dev.firebaseapp.com/api/operators.
+
+### auditTime, debounceTime and throttleTime
+
+All take a parameter that represents number of milliseconds. For convinence, we call it duration.
+
+auditTime: When source emits a value, waits for duration milliseconds, then emits the most recent source emission. Then repeats this process.
+
+debounceTime: When source emits a value, waits for duration milliseconds, then emits it only if there is no subsequent source emissions.
+
+throttleTime: When source emits a value, emits it and then ignores all subsequent source emissions for duration milliseconds. Then repeats this process.
+
+all belong to the category of Filtering operators:
+* all emit value emitted from source
+* all selectively emit those values
+* auditTime and debounceTime both delay the emit, throttleTime emit immediately
+* auditTime and debounceTime both need to keep on watching source emissions. throttleTime once emits a value can go to sleep for the duration milliseconds
+* there are more powerful operators named audit, debounce and throttle, but similar to these operators in spirit
+
+Questions:
+* If we want to extend user session behind the scene, we may consider to send an ajax call to server periodically while user is typing. The proper operator to use is either auditTime or throttleTime, probably the former is better
+* When user is entering word to search in a search box, we want to do search automatically while user is typing, but we do not want to restart the search too often. The proper operator to use is debounceTime
