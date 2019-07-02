@@ -21,20 +21,6 @@ vs
 ```
 href is html anchor tag attribute to navigate to another page. Here a new page will be loaded. RouterLink is used to achieve the same functionality but angular 2 or above are single page applications, where the page should not reload. RouterLink navigates to new Url and the component is rendered in place of routeroutlet without reloading the page. https://www.quora.com/What-is-the-difference-between-the-href-and-routerLink
 
-https://stackoverflow.com/questions/42677096/what-does-angular-2-hashtags-in-template-mean
-```html
-<div>
-  <label>Hero name:
-    <input #heroName />
-  </label>
-  <!-- (click) passes input value to add() and then clears the input -->
-  <button (click)="add(heroName.value); heroName.value=''">
-    add
-  </button>
-</div>
-```
-https://angular.io/tutorial/toh-pt6
-
 ```html
 <li *ngFor="let hero of heroes$ | async" >
 ```
@@ -45,4 +31,38 @@ This application does not synchronize hero list at client. Every time user switc
 ngOnInit() {
     this.getHeroes();
 }
+```
+
+### Template reference variables (#var)
+* https://angular.io/guide/template-syntax#template-reference-variables--var-
+* https://stackoverflow.com/questions/42677096/what-does-angular-2-hashtags-in-template-mean
+* https://angular.io/tutorial/toh-pt6
+
+Using the hashtag to create template reference variable to use in the template code along. It avoids the introduction of members in the class file. In the Tour of heroes application, the new hero input box is assigned with a template reference variable, when clicking the add button, the content of this input box is passed as parameter to the `add` method.
+```html
+<label>Hero name:
+  <input #heroName />
+</label>
+<button (click)="add(heroName.value); heroName.value=''">add</button>
+```
+
+If we do not introduce this template reference variable, we have to add a member in the class file, then bind it to the input box.
+```javascript
+newName: string;
+
+add2(): void {
+  this.newName = this.newName.trim();
+  if (!this.newName) { return; }
+  this.heroService.addHero({ name : this.newName } as Hero)
+    .subscribe(hero => {
+      this.heroes.push(hero);
+    });
+  this.newName = "";
+}   
+```
+```html
+<label>Hero name:
+  <input [(ngModel)]="newName" />
+</label>
+<button (click)="add2()">add</button>
 ```
