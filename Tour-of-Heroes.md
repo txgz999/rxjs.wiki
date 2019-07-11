@@ -66,3 +66,5 @@ add2(): void {
 </label>
 <button (click)="add2()">add</button>
 ```
+
+Notice that ngOnInit cannot be used in service, see https://stackoverflow.com/questions/35110690/ngoninit-not-being-called-when-injectable-class-is-instantiated
