@@ -134,7 +134,7 @@ More marble diagrams for Rxjs operators can be found at https://rxjs-dev.firebas
 
 There are over 100 Rxjs operators. We can group them roughly into the following categories:
 * creation operators (e.g. from): create observable from something else
-* join creation operators
+* join creation operators (e.g. concat, merge): create new observable from existing observables
 * transformation operators (e.g. map)
 * filtering operators (e.g. filter)
 * join operators
@@ -143,6 +143,33 @@ There are over 100 Rxjs operators. We can group them roughly into the following 
 * utility operators
 * conditional and boolean operators
 * mathematical and aggregate operators
+
+The creation operators and join creation operators belong to the rxjs module, all the rest belong to the rxjs/operators module.
+```javascript
+import { Observable, fromEvent, interval, of, concat, merge } from 'rxjs';
+import { map, filter, pluck, debounceTime, throttleTime, take, concatMap, mergeMap } from 'rxjs/operators';
+```
+
+## Join Creation Operators
+```javascript
+console.log('Start : ' + Date.now());
+var o1 = interval(1000).pipe(
+  take(3),
+  map(x=>'1: ' + x)
+);
+
+var o2 = interval(900).pipe(
+  take(3),
+  map(x=>'2: ' + x)
+);
+
+concat(o1, o2).subscribe(x=>console.log(x + ' : ' + Date.now()));
+```
+```javascript
+merge(o1, o2).subscribe(x=>console.log(x + ' : ' + Date.now()));
+```
+
+Notice that for the interval operator, "the first emission is not sent immediately, but only after the first period has passed." https://rxjs-dev.firebaseapp.com/api/index/function/interval
 
 ### Rate-Limiting Operators
 
@@ -191,8 +218,6 @@ takeNumbers.pipe(
   ))).subscribe(x => console.log(x));
 ```
 The `concatMap` operator emits first all the values the first inner observable emits, then emits all the values the second observable emits, and so on.
-
-Notice that "the first emission is not sent immediately, but only after the first period has passed." https://rxjs-dev.firebaseapp.com/api/index/function/interval
 
 ```javascript
 takeNumbers.pipe(
