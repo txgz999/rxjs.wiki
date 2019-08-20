@@ -150,7 +150,7 @@ import { Observable, fromEvent, interval, of, concat, merge } from 'rxjs';
 import { map, filter, pluck, debounceTime, throttleTime, take, concatMap, mergeMap } from 'rxjs/operators';
 ```
 
-## Join Creation Operators
+### Join Creation Operators
 ```javascript
 console.log('Start : ' + Date.now());
 var o1 = interval(1000).pipe(
