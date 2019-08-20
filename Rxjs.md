@@ -132,7 +132,21 @@ Rxjs operators are often explained using marble diagram. It was a little confusi
 
 More marble diagrams for Rxjs operators can be found at https://rxjs-dev.firebaseapp.com/api/operators.
 
+There are over 100 Rxjs operators. We can group them roughly into the following categories:
+* creation operators: create observable from something else
+* join creation operators
+* transformation operators
+* filtering operators
+* join operators
+* multicasting operators
+* error handling operators
+* utility operators
+* conditional and boolean operators
+* mathematical and aggregate operators
+
 ### Rate-Limiting Operators
+
+Rate-limiting operators belong to the category of filtering operators.
 
 Rate-limiting operators: auditTime, debounceTime, sampleTime and throttleTime.
 
@@ -159,3 +173,30 @@ Questions:
 * When user is entering word to search in a search box, we want to do search automatically while user is typing, but we do not want to restart the search too often. The proper operator to use is debounceTime
 
 All the 4 operators selectively emits source values, and thus they are all lossy operators. There are bufferTime and windowTime, that are rate-limiting and can be lossless.
+
+### Higher-Order Mapping Operators
+
+* Deborah Kurata, [What Is a Higher-Order Observable?](https://blogs.msmvps.com/deborahk/higher-order-observable/)
+
+Higher-order observables are observables that emits observables. Higher-order mapping operators transform higher-order obserables, and avoid the need to subscribe to inner observable.
+
+```javascript
+const numbers = interval(1000);
+const takeNumbers = numbers.pipe(take(2));
+
+takeNumbers.pipe(
+  concatMap(x => interval(600).pipe(
+    take(3), 
+    map(y=>'(' + x + ' ' + y + ') : ' + Date.now())
+  ))).subscribe(x => console.log(x));
+```
+The `concatMap` operator emits first all the values the first inner observable emits, then emits all the values the second observable emits, and so on.
+
+```javascript
+takeNumbers.pipe(
+    mergeMap(x => interval(600).pipe(
+      take(3), 
+      map(y=>'(' + x + ' ' + y + ') : ' + (1000*x + 600*y))
+    ))).subscribe(x => console.log(x));
+```
+The `mergeMap` operator emits whatever inner observable emits at the time of emission.
