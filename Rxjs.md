@@ -133,10 +133,10 @@ Rxjs operators are often explained using marble diagram. It was a little confusi
 More marble diagrams for Rxjs operators can be found at https://rxjs-dev.firebaseapp.com/api/operators.
 
 There are over 100 Rxjs operators. We can group them roughly into the following categories:
-* creation operators: create observable from something else
+* creation operators (e.g. from): create observable from something else
 * join creation operators
-* transformation operators
-* filtering operators
+* transformation operators (e.g. map)
+* filtering operators (e.g. filter)
 * join operators
 * multicasting operators
 * error handling operators
@@ -178,7 +178,7 @@ All the 4 operators selectively emits source values, and thus they are all lossy
 
 * Deborah Kurata, [What Is a Higher-Order Observable?](https://blogs.msmvps.com/deborahk/higher-order-observable/)
 
-Higher-order observables are observables that emits observables. Higher-order mapping operators transform higher-order obserables, and avoid the need to subscribe to inner observable.
+Higher-order observables are observables that emit observables. Higher-order mapping operators transform higher-order obserables, and avoid the need to subscribe to inner observable. They belong to the category of transformation operators.
 
 ```javascript
 const numbers = interval(1000);
@@ -200,3 +200,13 @@ takeNumbers.pipe(
     ))).subscribe(x => console.log(x));
 ```
 The `mergeMap` operator emits whatever inner observable emits at the time of emission.
+
+```javascript
+takeNumbers.pipe(
+  switchMap(x => interval(600).pipe(
+    delay(2000 * (1-x)),
+    take(3), 
+    map(y=>'(' + x + ' ' + y + ') : ' + Date.now())
+  ))).subscribe(x => console.log(x));
+```
+Only subscribes to one inner observable at any time and emits the value that inner observable emits at the time of emission. At the begin subscribe to the first inner observable. Subscribe to an inner observable whenever it starts to emit as long as the current subscribed inner observable is before it (based on the order of the emission of the outer observable).
