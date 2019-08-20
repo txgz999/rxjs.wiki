@@ -192,6 +192,8 @@ takeNumbers.pipe(
 ```
 The `concatMap` operator emits first all the values the first inner observable emits, then emits all the values the second observable emits, and so on.
 
+Notice that "the first emission is not sent immediately, but only after the first period has passed." https://rxjs-dev.firebaseapp.com/api/index/function/interval
+
 ```javascript
 takeNumbers.pipe(
     mergeMap(x => interval(600).pipe(
