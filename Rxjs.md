@@ -99,7 +99,7 @@ let repeatsource = repeat(source);
 repeatsource.subscribe(a => console.log(a));
 ```
 
-In Rxjs language, an operator takes an option and returns a function, and a function converts an observable to another observable.
+In Rxjs language, an operator takes an option and returns a function, and that function converts an observable to another observable.
 ```javascript
 let option = (x: string) => x + x; // an option
 let repeat = map(option); // a function
@@ -126,7 +126,7 @@ result.subscribe(a => console.log(a));
 
 ### Marble Diagram
 
-Rxjs operators are often explained using marble diagram. It was a little confusion to me until I read the James Shvarts' article [Understanding Marble Diagrams for Reactive Streams](https://medium.com/@jshvarts/read-marble-diagrams-like-a-pro-3d72934d3ef5). The important thing to know is the x-axis means the timeline, from left to right (I once thought it means a conveyor belt moving towards right, which makes no sense). For example, we can imagine that the origin means 1pm, x=1 means 1:01pm, x=2 means 1:02pm, et al. Therefore an item appears on x=1 means this item emitted from the source stream at 1:01pm, therefore an item is emitted earlier than an item on its right.
+Rxjs operators are often explained using marble diagram. It was a little confusion to me until I read James Shvarts' article [Understanding Marble Diagrams for Reactive Streams](https://medium.com/@jshvarts/read-marble-diagrams-like-a-pro-3d72934d3ef5). The important thing to know is the x-axis means the timeline, from left to right (I once thought it means a conveyor belt moving towards right, which makes no sense). For example, we can imagine that the origin means 1pm, x=1 means 1:01pm, x=2 means 1:02pm, et al. Therefore an item appears on x=1 means this item emitted from the source stream at 1:01pm, therefore an item is emitted earlier than any item on its right.
 
 ![](https://rxjs-dev.firebaseapp.com/assets/images/marble-diagrams/merge.png)
 
