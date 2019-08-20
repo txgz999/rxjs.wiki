@@ -28,7 +28,7 @@ constructor(private idle: Idle) {
   idle.setInterrupts(DEFAULT_INTERRUPTSOURCES); // this setting determines what actions are considered for none-idling.
 
   idle.setIdle(5); // user will be in idle status when not performing action in 5 seconds
-  idle.setTimeout(0); // nerve timeout, keep user in idle status forever until the user perform some action
+  idle.setTimeout(0); // never timeout, keep user in idle status forever until the user perform some action
 
   idle.onIdleEnd.subscribe(() => {
     // this is the proper place to inform server to keep user alive
