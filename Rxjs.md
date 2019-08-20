@@ -169,7 +169,9 @@ concat(o1, o2).subscribe(x=>console.log(x + ' : ' + Date.now()));
 merge(o1, o2).subscribe(x=>console.log(x + ' : ' + Date.now()));
 ```
 
-Notice that for the interval operator, "the first emission is not sent immediately, but only after the first period has passed." https://rxjs-dev.firebaseapp.com/api/index/function/interval
+Notice that `concat` and `merge` are defined in both rxjs and rxjs/operators, but the usage is different. The new usage is to use the static functions defined in rxjs. Therefore we should only import these operators from there.
+
+Also notice that for the interval operator, "the first emission is not sent immediately, but only after the first period has passed." https://rxjs-dev.firebaseapp.com/api/index/function/interval
 
 ### Rate-Limiting Operators
 
