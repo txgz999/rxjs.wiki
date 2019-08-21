@@ -169,7 +169,7 @@ Notice that `concat` and `merge` are defined in both rxjs and rxjs/operators, bu
 
 Also notice that for the interval operator, "the first emission is not sent immediately, but only after the first period has passed." https://rxjs-dev.firebaseapp.com/api/index/function/interval
 
-### Higher-Order Mapping Operators
+### Higher-Order Observables
 
 * Deborah Kurata, [What Is a Higher-Order Observable?](https://blogs.msmvps.com/deborahk/higher-order-observable/)
 
