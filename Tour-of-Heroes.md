@@ -30,7 +30,7 @@ href is html anchor tag attribute to navigate to another page. Here a new page w
 ```html
 <li *ngFor="let hero of heroes$ | async" >
 ```
-The trailing $ sign is a convention that indicates heroes$ is an Observable, not an array. https://angular.io/guide/rx-library
+The trailing $ sign of heroes$ is a convention that indicates it is an Observable, not an array. https://angular.io/guide/rx-library
 
 This application does not synchronize hero list at client. Every time user switch the tab, a new http request to sent out to server to get the new hero list.
 ```javascript
