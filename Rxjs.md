@@ -173,36 +173,6 @@ Notice that `concat` and `merge` are defined in both rxjs and rxjs/operators, bu
 
 Also notice that for the interval operator, "the first emission is not sent immediately, but only after the first period has passed." https://rxjs-dev.firebaseapp.com/api/index/function/interval
 
-### Rate-Limiting Operators
-
-Rate-limiting operators belong to the category of filtering operators.
-
-Rate-limiting operators: auditTime, debounceTime, sampleTime and throttleTime.
-
-All take a parameter that represents number of milliseconds. For convenience, we call it duration.
-
-auditTime: When source emits a value, waits for duration milliseconds, then emits the most recent source emission. Then repeats this process.
-
-debounceTime: When source emits a value, emits it after duration milliseconds if there is no subsequent source emissions
-
-sampleTime: Emits the most recently emitted value if exists from the source within periodic time intervals
-
-throttleTime: When source emits a value, emits it and then ignores all subsequent source emissions for duration milliseconds. Then repeats this process.
-
-all belong to the category of Filtering operators:
-* all emit value emitted from source
-* all selectively emit those values
-* auditTime, debounceTime and sampleTime all delay the emit, throttleTime emit immediately
-* auditTime, debounceTime and sampleTime all need to keep on watching source emissions. throttleTime once emits a value can go to sleep for the duration milliseconds
-* there are more powerful operators named audit, debounce, sampleTime and throttle, which allows the duration to be none constant, but similar to these operators in spirit
-* sampleTime is very similar to auditTime. The difference is for auditTime, the duration period starts with an emit from source, but for sampleTime, the duration period starts when the last period ends. Say the duration is 10, an source emits at 0, 5, 10, 15, 20, 25, 30, then auditTime emits at 10, 25 but sampleTime emits at 10, 20, 30
-
-Questions:
-* If we want to extend user session behind the scene, we may consider to send an ajax call to server periodically while user is typing. The proper operator to use is either auditTime or throttleTime, probably the former is better
-* When user is entering word to search in a search box, we want to do search automatically while user is typing, but we do not want to restart the search too often. The proper operator to use is debounceTime
-
-All the 4 operators selectively emits source values, and thus they are all lossy operators. There are bufferTime and windowTime, that are rate-limiting and can be lossless.
-
 ### Higher-Order Mapping Operators
 
 * Deborah Kurata, [What Is a Higher-Order Observable?](https://blogs.msmvps.com/deborahk/higher-order-observable/)
@@ -239,3 +209,33 @@ takeNumbers.pipe(
   ))).subscribe(x => console.log(x));
 ```
 Only subscribes to one inner observable at any time and emits the value that inner observable emits at the time of emission. At the begin subscribe to the first inner observable. Subscribe to an inner observable whenever it starts to emit as long as the current subscribed inner observable is before it (based on the order of the emission of the outer observable).
+
+### Rate-Limiting Operators
+
+Rate-limiting operators belong to the category of filtering operators.
+
+Rate-limiting operators: auditTime, debounceTime, sampleTime and throttleTime.
+
+All take a parameter that represents number of milliseconds. For convenience, we call it duration.
+
+auditTime: When source emits a value, waits for duration milliseconds, then emits the most recent source emission. Then repeats this process.
+
+debounceTime: When source emits a value, emits it after duration milliseconds if there is no subsequent source emissions
+
+sampleTime: Emits the most recently emitted value if exists from the source within periodic time intervals
+
+throttleTime: When source emits a value, emits it and then ignores all subsequent source emissions for duration milliseconds. Then repeats this process.
+
+all belong to the category of Filtering operators:
+* all emit value emitted from source
+* all selectively emit those values
+* auditTime, debounceTime and sampleTime all delay the emit, throttleTime emit immediately
+* auditTime, debounceTime and sampleTime all need to keep on watching source emissions. throttleTime once emits a value can go to sleep for the duration milliseconds
+* there are more powerful operators named audit, debounce, sampleTime and throttle, which allows the duration to be none constant, but similar to these operators in spirit
+* sampleTime is very similar to auditTime. The difference is for auditTime, the duration period starts with an emit from source, but for sampleTime, the duration period starts when the last period ends. Say the duration is 10, an source emits at 0, 5, 10, 15, 20, 25, 30, then auditTime emits at 10, 25 but sampleTime emits at 10, 20, 30
+
+Questions:
+* If we want to extend user session behind the scene, we may consider to send an ajax call to server periodically while user is typing. The proper operator to use is either auditTime or throttleTime, probably the former is better
+* When user is entering word to search in a search box, we want to do search automatically while user is typing, but we do not want to restart the search too often. The proper operator to use is debounceTime
+
+All the 4 operators selectively emits source values, and thus they are all lossy operators. There are bufferTime and windowTime, that are rate-limiting and can be lossless.
