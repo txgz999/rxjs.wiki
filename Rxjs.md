@@ -208,8 +208,11 @@ Only subscribes to one inner observable at any time and emits the value that inn
 
 `concatMap` is closely related to `concatAll`
 > contatAll: Flattens an Observable-of-Observables by putting one inner Observable after the other.
+
 ![](https://rxjs-dev.firebaseapp.com/assets/images/marble-diagrams/concatAll.png)
+
 > concatMap: Maps each value to an Observable, then flattens all of these inner Observables using concatAll.
+
 ![](https://rxjs-dev.firebaseapp.com/assets/images/marble-diagrams/concatMap.png)
 
 ```javascript
