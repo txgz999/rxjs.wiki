@@ -1,4 +1,9 @@
 ```cmd
+ng new my-project
+cd my-project
+ng serve -o
+```
+```cmd
 ng generate module/component/service
 ```
 
