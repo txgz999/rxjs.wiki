@@ -1,3 +1,7 @@
+```cmd
+npm install -g @angular/cli
+```
+
 Basic Angular CLI Commands:
 ```cmd
 ng new my-project
