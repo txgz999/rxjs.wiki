@@ -239,6 +239,7 @@ const firstOrderObservable = higherOrderObservable.pipe(
 );
 firstOrderObservable.subscribe(x => console.log(x));
 ```
+`concatAll` applies to a higher-order observable, whereas `concatMap` applies to inner observables.
 
 ### Rate-Limiting Operators
 
