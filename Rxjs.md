@@ -145,10 +145,6 @@ There are over 100 Rxjs operators. We can group them roughly into the following 
 * mathematical and aggregate operators
 
 The creation operators and join creation operators belong to the rxjs module, all the rest belong to the rxjs/operators module.
-```javascript
-import { Observable, fromEvent, interval, of, concat, merge } from 'rxjs';
-import { map, filter, pluck, debounceTime, throttleTime, take, concatMap, mergeMap } from 'rxjs/operators';
-```
 
 ### Join Creation Operators
 ```javascript
