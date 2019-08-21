@@ -173,7 +173,7 @@ Also notice that for the interval operator, "the first emission is not sent imme
 
 * Deborah Kurata, [What Is a Higher-Order Observable?](https://blogs.msmvps.com/deborahk/higher-order-observable/)
 
-Higher-order observables are observables that emit observables. Higher-order mapping operators transform higher-order obserables, and avoid the need to subscribe to inner observable. They belong to the category of transformation operators.
+Higher-order observables, also called Observable-of-Observables, are observables that emit observables. Higher-order mapping operators transform higher-order obserables, and avoid the need to subscribe to inner observable. They belong to the category of transformation operators.
 
 ```javascript
 const numbers = interval(1000);
@@ -205,6 +205,37 @@ takeNumbers.pipe(
   ))).subscribe(x => console.log(x));
 ```
 Only subscribes to one inner observable at any time and emits the value that inner observable emits at the time of emission. At the begin subscribe to the first inner observable. Subscribe to an inner observable whenever it starts to emit as long as the current subscribed inner observable is before it (based on the order of the emission of the outer observable).
+
+`concatMap` is closely related to `concatAll`
+> contatAll: Flattens an Observable-of-Observables by putting one inner Observable after the other.
+![](https://rxjs-dev.firebaseapp.com/assets/images/marble-diagrams/concatAll.png)
+> concatMap: Maps each value to an Observable, then flattens all of these inner Observables using concatAll.
+![](https://rxjs-dev.firebaseapp.com/assets/images/marble-diagrams/concatMap.png)
+
+```javascript
+const outerObservable = interval(1000).pipe(take(2));
+const firstOrderObservable = 
+outerObservable.pipe(
+  concatMap(x => interval(600).pipe(
+    take(3), 
+    map(y=>'(' + x + ' ' + y + ') : ' + Date.now())
+)));
+firstOrderObservable.subscribe(x => console.log(x));
+```
+is equivalent to
+```javascript
+const outerObservable = interval(1000).pipe(take(2));
+const higherOrderObservable = 
+outerObservable.pipe(
+  map(x => interval(600).pipe(
+    take(3), 
+    map(y=>'(' + x + ' ' + y + ') : ' + Date.now())
+)));
+const firstOrderObservable = higherOrderObservable.pipe(
+  concatAll()
+);
+firstOrderObservable.subscribe(x => console.log(x));
+```
 
 ### Rate-Limiting Operators
 
