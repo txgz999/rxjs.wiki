@@ -22,6 +22,8 @@ const routes: Routes = [
 
 Notice that when we go to a path defined in the route mapping: say http://localhost:4200/page2, the screen not just displays the content defined in comp2Component.component.html, instead it display the content defined in app.component.html, meanwhile the router-outlet section there displays the content defined in comp2Component.component.html.
 
+> The router loads the component into the outlet.
+
 Since empty path is mapped to Comp1Component, when we navigate to http://localhost:4200, the content defined in comp1Component.component.html will be display in the area the router-outlet tag is located. We can define a link in Comp1Component that can take user to Comp2Component:
 ```html
 <a routerLink="/page2">Go to Page 2</a>
