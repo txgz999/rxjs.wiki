@@ -33,5 +33,17 @@ constructor(private idle: Idle) {
   idle.onIdleEnd.subscribe(() => {
     // this is the proper place to inform server to keep user alive
   });
+
+  idle.watch();
+
 }
 ```
+
+We can use the `watch` and `stop` methods to toggle the running of the idle service, but we cannot call `watch` for a running service or call `stop` for an already stopped service. So when we call these methods, if we are not sure of the current status of the service then better check it first:
+```javascript
+if (this.idle.isRunning()) this.idle.stop();
+```
+```javascript
+if (!this.idle.isRunning()) this.idle.watch();
+```
+
