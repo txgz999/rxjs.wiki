@@ -139,7 +139,7 @@ More marble diagrams for Rxjs operators can be found at https://rxjs-dev.firebas
 
 There are over 100 Rxjs operators. We can group them roughly into the following categories:
 * creation operators (e.g. from): create observable from something else
-* join creation operators (e.g. concat, merge): create new observable from existing observables
+* join creation operators (e.g. concat 串联, merge 融合): create new observable from existing observables
 * transformation operators (e.g. map)
 * filtering operators (e.g. filter)
 * join operators
