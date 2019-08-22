@@ -1,4 +1,3 @@
-=====8/22/2019 Routing====
 Setups:
 * in app.module.ts:
 ```javascript
