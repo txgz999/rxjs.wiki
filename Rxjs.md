@@ -265,13 +265,13 @@ throttleTime: When source emits a value, emits it and then ignores all subsequen
 all belong to the category of Filtering operators:
 * all emit value emitted from source
 * all selectively emit those values
-* auditTime, debounceTime and sampleTime all delay the emit, throttleTime emit immediately
+* auditTime, debounceTime and sampleTime all delay the emission, throttleTime emits immediately
 * auditTime, debounceTime and sampleTime all need to keep on watching source emissions. throttleTime once emits a value can go to sleep for the duration milliseconds
-* there are more powerful operators named audit, debounce, sampleTime and throttle, which allows the duration to be none constant, but similar to these operators in spirit
-* sampleTime is very similar to auditTime. The difference is for auditTime, the duration period starts with an emit from source, but for sampleTime, the duration period starts when the last period ends. Say the duration is 10, an source emits at 0, 5, 10, 15, 20, 25, 30, then auditTime emits at 10, 25 but sampleTime emits at 10, 20, 30
+* there are more powerful operators named audit, debounce 防抖动, sample and throttle 节流阀, which allows the duration to be none constant, but similar to these operators in spirit
+* sampleTime is very similar to auditTime. The difference is for auditTime, the duration period starts with an emission from source, but for sampleTime, the duration period starts when the last period ends. Say the duration is 10, an source emits at 0, 5, 10, 15, 20, 25, 30, then auditTime emits at 10, 25 but sampleTime emits at 10, 20, 30
 
 Questions:
 * If we want to extend user session behind the scene, we may consider to send an ajax call to server periodically while user is typing. The proper operator to use is either auditTime or throttleTime, probably the former is better
-* When user is entering word to search in a search box, we want to do search automatically while user is typing, but we do not want to restart the search too often. The proper operator to use is debounceTime
+* When user is entering word to search in a search box, we want to do search automatically while user is typing, but we do not want to restart the search too often. The proper operator to use is debounceTime. Why cannot we use throttleTime? That is because our search should be based on the word user ends with
 
-All the 4 operators selectively emits source values, and thus they are all lossy operators. There are bufferTime and windowTime, that are rate-limiting and can be lossless.
+All these 4 operators selectively emit source values, and thus they are all lossy operators. There are bufferTime and windowTime, that are rate-limiting and can be lossless.
