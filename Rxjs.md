@@ -12,7 +12,7 @@ Rxjs: Reactive Extensions for JavaScript
 
 ![](https://raymondhandling.com/wp-content/uploads/2015/03/Belt_conveyor.jpg)
 
-I had hard time to understand stream. Is it an array or list of items? Kind like that but more. It has a time dimension. Stream does not generate items altogether, it produces them over time. Adding one dimension adds a lot more complexity, and many more operators are deserved to introduce.
+I had hard time to understand stream. Is it an array or list of items? Kind like that but more. It has a time dimension. Stream does not generate items altogether, it produces them over time. Adding one dimension adds a lot more complexity, and many more operators are deserved to introduce. Array can be considered as degenerated version of observable. Array operators such as `map` and `filter` have counterparts in Rxjs operators, `slice` becomes `take` and `skip`, which are popular in Linq. An observable can be degenerated to an array using the `toArray` operator, an array can be converted to an observable using the `from` operator.
 
 ### Examples
 
