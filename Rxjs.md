@@ -42,14 +42,6 @@ myObservable.subscribe({
 console.log('just after subscribe');
 ```
 ```javascript
-// From event
-var clicks = fromEvent(document, 'click'); 
-clicks.subscribe(x => console.log(x));  
-// Results in: 
-// MouseEvent object logged to console every time a click 
-// occurs on the document.
-```
-```javascript
 // Converts an array to an Observable
 var array = [10, 20, 30, 60]; 
 var result = from(array); 
@@ -63,8 +55,13 @@ var result1 = from(fetch('http://worldclockapi.com/api/json/est/now'));
 result1.subscribe(x => console.log(x), e => console.error(e));
 ```
 ```javascript
-var clicks2 = fromEvent(document, 'click'); 
-var positions = clicks2.pipe( map( (ev: MouseEvent) => ev.clientX) ); 
+// From event
+var clicks = fromEvent(document, 'click'); 
+clicks.subscribe(x => console.log(x));  
+```
+```javascript
+var clicks = fromEvent(document, 'click'); 
+var positions = clicks.pipe( map( (ev: MouseEvent) => ev.clientX) ); 
 positions.subscribe(x => console.log(x));
 ```
 ```javascript
