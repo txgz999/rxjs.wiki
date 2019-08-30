@@ -23,12 +23,11 @@ import { Observable, fromEvent, from } from 'rxjs';
 import { map, filter } from 'rxjs/operators';
 ```
 ```javascript
-var myObservable = Observable.create(function (observer) {
+var myObservable = new Observable(function (observer) {
   observer.next(1);
   observer.next(2);
-  observer.next(3);
   setTimeout(() => {
-    observer.next(4);
+    observer.next(3);
     observer.complete();
   }, 1000);
 });
@@ -41,6 +40,15 @@ myObservable.subscribe({
 });
 console.log('just after subscribe');
 ```
+
+`new Observable` can be replaced by `Observable.create' https://stackoverflow.com/questions/45912735/difference-between-new-observable-and-rx-observable-create
+```javascript
+var myObservable = Observable.create(function (observer) {
+  observer.next(1);
+  ...
+});
+```
+
 ```javascript
 // Converts an array to an Observable
 var array = [10, 20, 30, 60]; 
