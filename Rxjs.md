@@ -41,7 +41,7 @@ myObservable.subscribe({
 console.log('just after subscribe');
 ```
 
-`new Observable` can be replaced by `Observable.create' https://stackoverflow.com/questions/45912735/difference-between-new-observable-and-rx-observable-create
+`new Observable` can be replaced by `Observable.create` https://stackoverflow.com/questions/45912735/difference-between-new-observable-and-rx-observable-create
 ```javascript
 var myObservable = Observable.create(function (observer) {
   observer.next(1);
