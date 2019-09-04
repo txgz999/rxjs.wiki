@@ -1,4 +1,4 @@
-I have used rxjs operators to create observables a lot, but have not created observables without using any of those operators, and I also do not know how to create custom rxjs operators.
+I have used rxjs operators to create observables a lot, but have not created observables without using any of those operators, and I also didn't know how to create custom rxjs operators. So this article contains some of these attempts.
 
 ### Observable and Observer
 
