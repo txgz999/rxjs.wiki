@@ -96,7 +96,11 @@ That is the place for the observable to dispose resources of that execution. Whe
 ```javascript
 const subscription = observable.subscribe(x => console.log(x));
 ```
-we can call the `unsubscribe` method of this subscription object to end the subscription. When that is called, the unsubscribe function returned by the subscribe function would be getting called.
+we can call the `unsubscribe` method of this subscription object to end the subscription:
+```javascript
+subscription.unsubscribe();
+```
+When that is called, the unsubscribe function returned by the subscribe function would be getting called.
 
 ### Creation Operators
 ```javascript
