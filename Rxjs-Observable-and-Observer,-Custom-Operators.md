@@ -118,7 +118,7 @@ new Observable(subscriber => {
 myinterval(1000).pipe(take(5)).subscribe(x=>console.log(x));
 ```
 
-Next is my version of `race`:
+Next is my version of `race`, a join creation operator:
 ```javascript
 const myrace = (...observables: Observable<any>[]) => new Observable(observer => {
     let firstEmitted = null;
