@@ -177,6 +177,25 @@ const pow = (n: number) => (source: Observable<any>) =>
 of(1,2,3,4,5).pipe(pow(3)).subscribe(x=>console.log(x));
 ```
 
+slice is a popular string method in javascript. It is basically substituted by take and skip in Rxjs. But as an exercise, let us resurrect it as a rxjs operator:
+```javascript
+const myslice = (start: number, end: number) => (source: Observable<any>) => new Observable<any>(observer => {
+    let index = 0;
+    let subscription = source.subscribe(x => {
+      if (index>=start && index<end) observer.next(x);
+      index++;
+    }, err => {
+      observer.error(err);     
+    }, () => {
+      observer.complete();
+    });   
+});
+of('a','b','c','d','e').pipe(
+  myslice(2,4)
+).subscribe(x=>console.log(x));
+// c d
+```
+
 Next is my version of mergeMap:
 ```javascript
 const mymergemap = (func: (x: any) => Observable<any>) => 
