@@ -1,5 +1,7 @@
 I have used rxjs operators to create observables a lot, but have not created observables without using any of those operators, and I also didn't know how to create custom rxjs operators. So this article contains some of these attempts.
 
+Rxjs operators create new observable from some existing observables or from some non-observable data. Therefore in order understand how to create custom operator, we need to know how to create observable first. 
+
 ### Observable and Observer
 
 https://rxjs-dev.firebaseapp.com/guide/observable
