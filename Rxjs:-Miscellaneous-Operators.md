@@ -1,8 +1,8 @@
 ### share
 
-The share operator belongs to the category of multicasting operators. It can convert observable from code to hot, i.e. from unicasting to multicasting.
+The share operator belongs to the category of multicasting operators. It can convert observable from cold to hot, i.e. from unicasting to multicasting.
 
-Consider the following code in an Angular  component:
+Consider the following code in an Angular component:
 ```javascript
 const user$ = this.http.get<any>('https://api.github.com/users/hbrotan');
 user$.subscribe(x=>console.log(x.name));
