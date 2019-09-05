@@ -261,7 +261,7 @@ of(1,3,5,7,9).pipe(
 
 Should we have a `raceAll` operator? The following is my version:
 ```javascript
-const raceall = () => 
+const myraceall = () => 
 (sources: Observable<Observable<any>>) =>
 new Observable(subscriber => {
   const subscriptions = new Set<Subscription>(); 
@@ -283,8 +283,34 @@ new Observable(subscriber => {
 });
 of(1,3,5,7,9).pipe(
   map((x: number)=>interval(1000*Math.abs(x-6)).pipe(mapTo(x))),
-  raceall()   
+  myraceall()   
 ).subscribe(x => console.log(x));
+```
+
+Next is my implementation of timestamp, a utility operator:
+```javascript
+const mytimestamp = () => (source: Observable<any>) =>
+new Observable(observer => {
+  const subscription = source.subscribe(x=>
+    {
+      observer.next({
+        value: x,
+        timestamp: Date.now()
+      });
+    }, err => {
+      observer.error(err);  
+    }, () => {
+      observer.complete();
+    });
+  return () => {
+    subscription.unsubscribe();
+  };
+});
+
+interval(1000).pipe(
+  take(5),
+  mytimestamp()
+).subscribe(x=>console.log(x));
 ```
 
 How to build new pipable operators utilizing existing ones? https://rxjs-dev.firebaseapp.com/guide/operators has the following example:
