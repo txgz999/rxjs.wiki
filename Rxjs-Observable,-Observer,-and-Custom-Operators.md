@@ -105,6 +105,8 @@ subscription.unsubscribe();
 When that is called, the unsubscribe function returned by the subscribe function would be getting called.
 
 ### Creation Operators
+
+##### interval
 ```javascript
 // a creation operator creates obseravables from non-observables
 let myinterval = (n: number) => 
