@@ -3,7 +3,7 @@
 * [Angular Service Layers: Redux, RxJs and Ngrx Store - When to Use a Store And Why?](https://blog.angular-university.io/angular-2-redux-ngrx-rxjs/)
 
 ### Rxjs
-* Kwinten Pisman, [What are schedulers in RxJS](https://blog.strongbrew.io/what-are-schedulers-in-
+* Kwinten Pisman, [What are schedulers in RxJS](https://blog.strongbrew.io/what-are-schedulers-in-rxjs/)
 * [How to build Angular apps using Observable Data Services - Pitfalls to avoid](https://blog.angular-university.io/how-to-build-angular2-apps-using-rxjs-observable-data-services-pitfalls-to-avoid/)
 
 ### General
