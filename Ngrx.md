@@ -4,6 +4,8 @@
 * selector: readonly function to get state from store 
 * action: a data structure that describes action type and related data
 * reducer: pure function, having action and current store state as input, and return a new state
-* effect: listener to action occurs, and achieve side effects (e.g. communicate to server)
+* effect: listens to action. When occurs, perform side effects through services (e.g. communicate to server)
+
+
 
 * [Angular: NGRX a clean and clear Introduction](https://medium.com/frontend-fun/angular-ngrx-a-clean-and-clear-introduction-4ed61c89c1fc)
