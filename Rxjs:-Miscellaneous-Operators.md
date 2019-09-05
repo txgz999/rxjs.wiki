@@ -1,6 +1,6 @@
 ### share
 
-share belongs to the category of multicasting operators. It can convert observable from code to hot, i.e. from unicasting to multicasting.
+The share operator belongs to the category of multicasting operators. It can convert observable from code to hot, i.e. from unicasting to multicasting.
 
 Consider the following code in an Angular  component:
 ```javascript
@@ -8,7 +8,7 @@ const user$ = this.http.get<any>('https://api.github.com/users/hbrotan');
 user$.subscribe(x=>console.log(x.name));
 user$.subscribe(x=>console.log(x.avatar_url));
 ```
-where http is instance of HttpClient, injected in the constructor of the component. This code would make two http requests because `user$` is a code observable, i.e. it produces data independently for each subscriber. We can covert it to a hot observable using the share operator, then the code would make only one http request:
+where `http` is instance of HttpClient, injected in the constructor of the component. This code would make two http requests because `user$` is a code observable, i.e. it produces data independently for each subscriber. We can covert it to a hot observable using the share operator, then the code would make only one http request:
 ```javascript
 const user$ = this.http.get<any>('https://api.github.com/users/hbrotan').pipe(share());
 user$.subscribe(x=>console.log(x.name));
