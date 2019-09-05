@@ -122,6 +122,7 @@ new Observable(subscriber => {
 myinterval(1000).pipe(take(5)).subscribe(x=>console.log(x));
 ```
 
+##### race
 Next is my version of `race`, a join creation operator:
 ```javascript
 const myrace = (...observables: Observable<any>[]) => new Observable(observer => {
@@ -179,6 +180,7 @@ const pow = (n: number) => (source: Observable<any>) =>
 of(1,2,3,4,5).pipe(pow(3)).subscribe(x=>console.log(x));
 ```
 
+##### slice
 slice is a popular string method in javascript. It is basically substituted by take and skip in Rxjs. But as an exercise, let us resurrect it as a rxjs operator:
 ```javascript
 const myslice = (start: number, end: number) => 
@@ -199,6 +201,7 @@ of('a','b','c','d','e').pipe(
 // c d
 ```
 
+##### mergeMap
 Next is my version of mergeMap:
 ```javascript
 const mymergemap = (func: (x: any) => Observable<any>) => 
@@ -235,6 +238,7 @@ of(1,2,3,4,5).pipe(
 ).subscribe(z=>console.log(z), err=>console.log(err), ()=>console.log('complete'));
 ```
 
+##### mergeAll
 Next is my version of `mergeAll`, which returns an observable that reemits values emitted by all the inner observables of a higher-order observable:
 ```javascript
 const mymergeall = () => 
@@ -261,6 +265,7 @@ of(1,3,5,7,9).pipe(
 ).subscribe(x => console.log(x));
 ```
 
+##### raceAll
 Should we have a `raceAll` operator? The following is my version:
 ```javascript
 const myraceall = () => 
@@ -289,6 +294,7 @@ of(1,3,5,7,9).pipe(
 ).subscribe(x => console.log(x));
 ```
 
+##### timestamp
 Next is my implementation of timestamp, a utility operator:
 ```javascript
 const mytimestamp = () => (source: Observable<any>) =>
