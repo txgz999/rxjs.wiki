@@ -1,3 +1,9 @@
+### share
+
+* J Stepanyan, [The magic of RXJS sharing operators and their differences](https://itnext.io/the-magic-of-rxjs-sharing-operators-and-their-differences-3a03d699d255)
+* https://stackoverflow.com/questions/47354327/angular-httpclient-multiple-calls
+* Ben Leah, [Hot vs Cold Observables](https://medium.com/@benlesh/hot-vs-cold-observables-f8094ed53339)
+
 ### forkJoin
 
 Fork and Join
