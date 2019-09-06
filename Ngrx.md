@@ -11,3 +11,7 @@ Santiago García da Rosa, [Angular: NGRX a clean and clear Introduction](https:/
 * action: a data structure that describes action type and related data
 * reducer: pure function, having action and current store state as input, and return a new state
 * effect: listens to action. When occurs, perform side effects through services (e.g. communicate to server)
+
+
+### Resources
+* https://stackoverflow.com/questions/40599496/why-is-a-redux-reducer-called-a-reducer
