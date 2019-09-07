@@ -1,3 +1,5 @@
+### Ngrx Flow
+
 ![](https://www.codemag.com/Article/Image/1811061/image4.PNG)
 
 Bilal Haidar, [Angular and the Store](https://www.codemag.com/Article/1811061/Angular-and-the-Store)
@@ -6,6 +8,7 @@ Bilal Haidar, [Angular and the Store](https://www.codemag.com/Article/1811061/An
 
 Santiago García da Rosa, [Angular: NGRX a clean and clear Introduction](https://medium.com/frontend-fun/angular-ngrx-a-clean-and-clear-introduction-4ed61c89c1fc)
 
+### Key Elements
 * store: contains application state, and components to update state by dispatching actions, and to subscribe to state through selectors
 * selector: readonly function to get state from store 
 * action: a data structure that describes action type and related data
