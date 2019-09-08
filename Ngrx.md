@@ -19,4 +19,5 @@ Reducers and effects both handle actions. Reducers are responsible to update sta
 
 
 ### Resources
+* https://ngrx.io/guide/store
 * https://stackoverflow.com/questions/40599496/why-is-a-redux-reducer-called-a-reducer
