@@ -15,7 +15,7 @@ Santiago García da Rosa, [Angular: NGRX a clean and clear Introduction](https:/
 * reducer: pure function, having action and current store state as input, and return a new state
 * effect: listens to action. When occurs, perform side effects through services (e.g. communicate to server)
 
-Reducers and effects both handle actions. Reducers are responsible to update state, whereas effects are responsible to perform side effects. But how can they coordinate their work? Say an effect needs to get worker list, how can an reducer get this list and store it in state? Through actions: the effect dispatch’s an action with worker list as payload to the reducer after the effect finishes its task.
+Reducers and effects both handle actions. Reducers are responsible to update state, whereas effects are responsible to perform side effects. But how can they coordinate their work? Say an effect gets a worker list, how can an reducer get that list and store it in state? Through actions: the effect dispatches an action with worker list as payload to the reducer after the effect finishes its task.
 
 
 ### Resources
