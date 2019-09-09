@@ -191,7 +191,6 @@ As we see the store object has type `Store<T>` where `T` is the type of the stat
 ### Setup
 ```javascript
 // app.module.ts
-```
 import { StoreModule } from '@ngrx/store';
 import { EffectsModule } from '@ngrx/effects';
 import { appReducers } from './store/reducers/app.reducers';
