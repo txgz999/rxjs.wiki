@@ -17,6 +17,20 @@ Santiago García da Rosa, [Angular: NGRX a clean and clear Introduction](https:/
 
 Reducers and effects both handle actions. Reducers are responsible to update state, whereas effects are responsible to perform side effects. But how can they coordinate their work? Say an effect gets a worker list, how can an reducer get that list and store it in state? Through actions: the effect dispatches an action with worker list as payload to the reducer after the effect finishes its task.
 
+### State
+The store contains application states. States can be any business objects.
+```javascript
+// store/state/user.state.ts
+export interface IUserState {
+    users: IUser[],
+    selectedUser: IUser
+};
+
+export const initialUserState = {
+    users: null,
+    selectedUser: null
+};
+```
 
 ### Resources
 * https://ngrx.io/guide/store
