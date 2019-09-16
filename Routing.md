@@ -20,16 +20,16 @@ const routes: Routes = [
 <router-outlet></router-outlet>
 ```
 
-Notice that when we go to a path defined in the route mapping: say http://localhost:4200/page2, the screen not just displays the content defined in comp2Component.component.html, instead it display the content defined in app.component.html, meanwhile the router-outlet section there displays the content defined in comp2Component.component.html.
+Notice that when we go to a path defined in the route mapping: say http://localhost:4200/page2, the screen not just displays the content defined in comp2.component.html, instead it display the content defined in app.component.html, meanwhile the router-outlet section there displays the content defined in comp2.component.html.
 
 > The router loads the component into the outlet.
 
-Since empty path is mapped to Comp1Component, when we navigate to http://localhost:4200, the content defined in comp1Component.component.html will be display in the area the router-outlet tag is located. We can define a link in Comp1Component that can take user to Comp2Component:
+Since empty path is mapped to Comp1Component, when we navigate to http://localhost:4200, the content defined in comp1.component.html will be display in the area the router-outlet tag is located. We can define a link in Comp1Component that can take user to Comp2Component:
 ```html
 <a routerLink="/page2">Go to Page 2</a>
 ```
 We can also do the navigation in code, which requires some setup:
-* add to Comp2Component.component.ts:
+* add to comp2.component.ts:
 ```javascript
 import {Router} from "@angular/router";
 ```
@@ -37,7 +37,7 @@ import {Router} from "@angular/router";
 constructor(private router: Router) {}
 navigateToPage3() { this.router.navigate(['/page3']); }
 ```
-* add to Comp2Component.component.html:
+* add to comp2.component.html:
 ```html
 <a (click)="navigateToPage3()">Go to Page 3</a>
 ```
