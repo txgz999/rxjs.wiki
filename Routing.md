@@ -1,3 +1,34 @@
+### Routing
+A component can be invoked through a custom tag defined as its selector. For example, since the selector for comp1Component is app-comp1 (defined in comp1.component.ts):
+```javascript
+@Component({
+  selector: 'app-comp1',
+  templateUrl: './comp1.component.html',
+  styleUrls: ['./comp1.component.css']
+})
+export class Comp1Component implements OnInit {
+```
+we can use it in AppComponent, which is defined in app.component.ts, as follows (adds in app.component.html):
+```html
+<app-comp1></app-comp1>
+```
+Then we can see the content defined in comp1.component.html appears on screen when navigate to http://localhost:4200. We can also use the custom tag `app-comp1` in another component, which in turn used by AppComponent.
+
+We cannot navigate to this component directly, say http://localhost:4200/app-comp1 or http://localhost:4200/comp1. Actually wherever we navigate to in http://localhost:4200, e.g. http://localhost:4200/xyz, the content appears just like we navigate to http://localhost:4200/. I guess that is a behavior of Angular Development Server. But anyway, we cannot navigate to a component directly.
+
+Routing provides the second way to invoke the component. If we include the following in app.component.html:
+```html
+<router-outlet></router-outlet>
+```
+and in routing setting, map a url path to a component, e.g. have the following in app-routing.module.ts:
+```javascript
+const routes: Routes = [
+    { path: 'comp1', component: Comp1Component }
+];
+```
+then when we navigate to localhost:4200/comp1, the screen display the content defined in app.component.html, with the placeholder `router-outlet` shows the content defined in comp1.component.html. 
+
+### Two Ways of Using Routing
 Setups:
 * in app.module.ts:
 ```javascript
