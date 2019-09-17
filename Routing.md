@@ -73,5 +73,7 @@ navigateToPage3() { this.router.navigate(['/page3']); }
 <a (click)="navigateToPage3()">Go to Page 3</a>
 ```
 
+Every component corresponds to a custom tag, but not every component maps to a url path in routing. only those top-level component containers would be mapped.
+
 * https://stackoverflow.com/questions/48208127/how-to-navigate-to-a-new-page-using-angular-2
 * https://stackoverflow.com/questions/47133610/angular-4-manual-redirect-to-route
