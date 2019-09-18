@@ -28,7 +28,7 @@ const routes: Routes = [
 ```
 then when we navigate to localhost:4200/comp1, the screen display the content defined in app.component.html, with the placeholder `router-outlet` shows the content defined in comp1.component.html. 
 
-When we navigate to http://localhost:4200/comp1, would browser sends request to web server? Depends. If we navigate from another page in http://localhost:4200 through a routeLink, no request to server. But if we navigate from address bar, then request to server would be sent, although most of responses would be 302 Not Modified.
+When we navigate to http://localhost:4200/comp1, would browser sends request to web server? Depends. If we navigate from another page in http://localhost:4200 through a routerLink, no request to server. But if we navigate from address bar, then request to server would be sent, although most of responses would be 302 Not Modified.
 
 ### Two Ways of Using Routing
 Setups:
