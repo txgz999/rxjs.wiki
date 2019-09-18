@@ -39,12 +39,12 @@ Routerlink is not a regular hyperlink, the html code it generates looks like the
   href="/comp1">Go to Component 1</a>
 ```  
 ### Two Ways of Using Routing
-Setups:
-* create new Angular using ng-cli with routing support, or install it separately
+Setup:
+* install @angular/router:
 ```cmd
 npm install --save @angular/router
 ```
-* create router mapping: in app.module.ts:
+* create router mapping in app.module.ts:
 ```javascript
 import { RouterModule } from '@angular/router'; 
 ```
@@ -60,16 +60,21 @@ imports: [
 ```
 * in app.component.html:
 ```html
+<a routerLink="/comp2">Go to Component 2</a>
+```
+```html
 <router-outlet></router-outlet>
 ```
 
-Notice that when we go to a path defined in the route mapping: say http://localhost:4200/page2, the screen not just displays the content defined in comp2.component.html, instead it display the content defined in app.component.html, meanwhile the router-outlet section there displays the content defined in comp2.component.html.
+Alternatively if we create the Angular project using ng-cli and choose the option to add routing support, then a separate file app-routing.module.ts, then the routing mapping can be set there.
+
+Notice that when we go to a path defined in the route mapping: say http://localhost:4200/comp1, the screen does not just display the content defined in comp1.component.html, instead it display the content defined in app.component.html, meanwhile the router-outlet section there displays the content defined in comp1.component.html.
 
 > The router loads the component into the outlet.
 
-Since empty path is mapped to Comp1Component, when we navigate to http://localhost:4200, the content defined in comp1.component.html will be display in the area the router-outlet tag is located. We can define a link in Comp1Component that can take user to Comp2Component:
+When we navigate to http://localhost:4200/comp1, the content defined in comp1.component.html will be display in the area the router-outlet tag is located. We can define a link in Comp1Component that can take user to Comp2Component:
 ```html
-<a routerLink="/page2">Go to Page 2</a>
+<a routerLink="/comp2">Go to Component 2</a>
 ```
 We can also do the navigation in code, which requires some setup:
 * add to comp2.component.ts:
@@ -78,14 +83,15 @@ import {Router} from "@angular/router";
 ```
 ```javascript
 constructor(private router: Router) {}
-navigateToPage3() { this.router.navigate(['/page3']); }
+navigateToComp3() { this.router.navigate(['/comp3']); }
 ```
 * add to comp2.component.html:
 ```html
-<a (click)="navigateToPage3()">Go to Page 3</a>
+<a (click)="navigateToComp3()">Go to Component 3</a>
 ```
 
 Every component corresponds to a custom tag, but not every component maps to a url path in routing. only those top-level component containers would be mapped.
 
+### Resources
 * https://stackoverflow.com/questions/48208127/how-to-navigate-to-a-new-page-using-angular-2
 * https://stackoverflow.com/questions/47133610/angular-4-manual-redirect-to-route
