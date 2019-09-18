@@ -35,7 +35,8 @@ When we navigate to http://localhost:4200/comp1, would browser sends request to 
 
 Routerlink is not a regular hyperlink, the html code it generates looks like the following:
 ```html
-<a _ngcontent-bil-c0="" routerlink="/comp1" ng-reflect-router-link="/comp1" href="/comp1">Go to Component 1</a>
+<a _ngcontent-bil-c0="" routerlink="/comp1" ng-reflect-router-link="/comp1" 
+  href="/comp1">Go to Component 1</a>
 ```  
 ### Two Ways of Using Routing
 Setups:
