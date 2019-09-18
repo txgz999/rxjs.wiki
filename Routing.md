@@ -40,21 +40,23 @@ Routerlink is not a regular hyperlink, the html code it generates looks like the
 ```  
 ### Two Ways of Using Routing
 Setups:
-* in app.module.ts:
+* create new Angular using ng-cli with routing support, or install it separately
+```cmd
+npm install --save @angular/router
+```
+* create router mapping: in app.module.ts:
 ```javascript
 import { RouterModule } from '@angular/router'; 
-import { AppRoutingModule } from './app-routing.module';
 ```
 ```javascript
-imports: [ ... RouterModule, AppRoutingModule, ... ]
-```
-* in app-routing.module.ts (which defines the AppRoutingModule class), add route mapping:
-```javascript
-const routes: Routes = [
-  { path: '', component: Comp1Component },
-  { path: 'page2', component: Comp2Component },
-  { path: 'page3', component: Comp3Component }
-];
+imports: [  
+    RouterModule.forRoot([
+        { path: 'comp1', component: Comp1Component },
+        { path: 'comp2', component: Comp2Component },
+        { path: 'comp3', component: Comp3Component }
+    ]), 
+    ... 
+]
 ```
 * in app.component.html:
 ```html
