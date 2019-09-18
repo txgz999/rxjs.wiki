@@ -93,5 +93,6 @@ navigateToComp3() { this.router.navigate(['/comp3']); }
 Every component corresponds to a custom tag, but not every component maps to a url path in routing. only those top-level component containers would be mapped.
 
 ### Resources
+* Ryan Chenkie, [Angular Authentication: Using Route Guards](https://medium.com/@ryanchenkie_40935/angular-authentication-using-route-guards-bf7a4ca13ae3)
 * https://stackoverflow.com/questions/48208127/how-to-navigate-to-a-new-page-using-angular-2
 * https://stackoverflow.com/questions/47133610/angular-4-manual-redirect-to-route
