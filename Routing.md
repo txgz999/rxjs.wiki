@@ -28,8 +28,15 @@ const routes: Routes = [
 ```
 then when we navigate to localhost:4200/comp1, the screen display the content defined in app.component.html, with the placeholder `router-outlet` shows the content defined in comp1.component.html. 
 
-When we navigate to http://localhost:4200/comp1, would browser sends request to web server? Depends. If we navigate from another page in http://localhost:4200 through a `routerLink`, no request to server. But if we navigate from address bar, then request to server would be sent, although most of responses would be 302 Not Modified.
+When we navigate to http://localhost:4200/comp1, would browser sends request to web server? Depends. Say the browser currently display the page http://localhost:4200
+* if we navigate to http://localhost:4200/comp1 from address bar, then requests to server would be sent, although most of responses would be 302 Not Modified
+* if that page has a normal hyperlink `<a href="/comp1">Go to Component 1</a>`, then clicking it would generate requests to server
+* if that page has a routerLink: `<a routerLink="/comp1">Go to Component 1</a>`, then clicking ti would not generate any request to server
 
+Routerlink is not a regular hyperlink, the html code it generates looks like the following:
+```html
+<a _ngcontent-bil-c0="" routerlink="/comp1" ng-reflect-router-link="/comp1" href="/comp1">Go to Component 1</a>
+```  
 ### Two Ways of Using Routing
 Setups:
 * in app.module.ts:
