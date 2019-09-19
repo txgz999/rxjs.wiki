@@ -115,6 +115,22 @@ canActivate(): Observable<boolean> {
 }
 ```
 Sometime we can make a decision immediately in some situation but have to contact server in some other situation, then we can simply make the method to return `boolean | Observable<boolean>`.
+```javascript
+canActivate(): boolean | Observable<boolean> {
+  if (this.authservice.token) {
+    return true;    
+  }  
+  else {
+    this.authservice.refreshtoken().subscribe(value => {
+      return of(true);
+    }, err => {
+      this.authservice.redurecttologin();
+      return of(false);
+    });
+  }
+}
+see the discussion in https://stackoverflow.com/questions/37948068/angular-2-routing-canactivate-work-with-observable.
+```
 
 Notice the guard runs when user try to navigate to the component (e.g. clicking the link). It does not run when the page shows a link to this component. If we want to hide the link when the component is not accessible, see the discussion in https://stackoverflow.com/questions/38976109/hide-a-routerlink-if-its-associated-route-cannot-be-activated.
    
