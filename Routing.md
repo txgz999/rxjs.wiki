@@ -150,5 +150,6 @@ Cannot figure out the difference between full and prefix in pathMatch value. Pro
    
 ### Resources
 * Ryan Chenkie, [Angular Authentication: Using Route Guards](https://medium.com/@ryanchenkie_40935/angular-authentication-using-route-guards-bf7a4ca13ae3)
+* [Defining Child Routes](https://angular-2-training-book.rangle.io/routing/child_routes)
 * https://stackoverflow.com/questions/48208127/how-to-navigate-to-a-new-page-using-angular-2
 * https://stackoverflow.com/questions/47133610/angular-4-manual-redirect-to-route
