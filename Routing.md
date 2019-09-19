@@ -110,7 +110,7 @@ whether user can navigate to the component depends on if the `canActivate` metho
 ```javascript
 canActivate(): Observable<boolean> {
   return timer(5000).pipe(  // imagine here we instead making a http call to server
-    map(() => { return false; })
+    map(() => false)
   );
 }
 ```
@@ -121,12 +121,10 @@ canActivate(): boolean | Observable<boolean> {
     return true;    
   }  
   else {
-    this.authservice.refreshtoken().subscribe(value => {
-      return of(true);
-    }, err => {
-      this.authservice.redurecttologin();
-      return of(false);
-    });
+    return this.authservice.refreshtoken().pipe(
+      map( () => true ),
+      catchError( err => of(false) )
+    );
   }
 }
 ```
