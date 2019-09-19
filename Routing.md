@@ -138,7 +138,10 @@ Often the decision of if a user can navigate to a component is not just based on
 
 ### Routing Guard vs Http Interceptor
 
-
+We often use both guard and interceptor, how do we properly divide their duty?
+* we normally hold user info such as token (which represents authentication), user name and roles at client side, checking roles and authentication should be the duty of the guard. If token is missing or user data is not available, we may try to retrieve them from server if possible. If the information is still not available, we may Prompt user to login first
+* the interceptor should be responsible to modify http request, e.g. add token to the bearer header
+* when the top request fails, the interceptor should handle the error if possible. Say if the token is invalid, it may try to get a new token then try to send the request again; or if not possible take user to login page. This part might be similar to what Guard does, but it happens in a different situation. Moreover, the interceptor should not care about user info like roles, it should only care about token. Or for some other error say 500 Server errors, redirect user to an error message page
    
 ### Resources
 * Ryan Chenkie, [Angular Authentication: Using Route Guards](https://medium.com/@ryanchenkie_40935/angular-authentication-using-route-guards-bf7a4ca13ae3)
