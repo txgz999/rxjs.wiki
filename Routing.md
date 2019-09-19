@@ -133,6 +133,12 @@ canActivate(): boolean | Observable<boolean> {
 see the discussion in https://stackoverflow.com/questions/37948068/angular-2-routing-canactivate-work-with-observable.
 
 Notice the guard runs when user try to navigate to the component (e.g. clicking the link). It does not run when the page shows a link to this component. If we want to hide the link when the component is not accessible, see the discussion in https://stackoverflow.com/questions/38976109/hide-a-routerlink-if-its-associated-route-cannot-be-activated.
+
+Often the decision of if a user can navigate to a component is not just based on if the user is authenticated or not, but is also based the roles that user has. In that situation, we can introduce a RoleGuard and pass the roles to check as data to the guard for individual component, see example in https://medium.com/@ryanchenkie_40935/angular-authentication-using-route-guards-bf7a4ca13ae3.
+
+### Routing Guard vs Http Interceptor
+
+
    
 ### Resources
 * Ryan Chenkie, [Angular Authentication: Using Route Guards](https://medium.com/@ryanchenkie_40935/angular-authentication-using-route-guards-bf7a4ca13ae3)
