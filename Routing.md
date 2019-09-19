@@ -110,7 +110,7 @@ whether user can navigate to the component depends on if the `canActivate` metho
 ```javascript
 canActivate(): Observable<boolean> {
   return timer(5000).pipe(  // imagine here we instead making a http call to server
-    map(() => { return false;})
+    map(() => { return false; })
   );
 }
 ```
