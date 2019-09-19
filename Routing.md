@@ -129,8 +129,8 @@ canActivate(): boolean | Observable<boolean> {
     });
   }
 }
-see the discussion in https://stackoverflow.com/questions/37948068/angular-2-routing-canactivate-work-with-observable.
 ```
+see the discussion in https://stackoverflow.com/questions/37948068/angular-2-routing-canactivate-work-with-observable.
 
 Notice the guard runs when user try to navigate to the component (e.g. clicking the link). It does not run when the page shows a link to this component. If we want to hide the link when the component is not accessible, see the discussion in https://stackoverflow.com/questions/38976109/hide-a-routerlink-if-its-associated-route-cannot-be-activated.
    
