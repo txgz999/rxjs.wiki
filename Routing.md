@@ -91,8 +91,33 @@ Every component corresponds to a custom tag, but not every component maps to a u
 
 ### Guard
 
-We can add one or several checkings to decide if we want to allow a user to navigate to the component, where the navigation can be from the address bar, or through hyperlink, or through routerlink. But these checkings don’t apply to the situation that the component is used through custom tag. To add these checkings, we need to introduce Guard class, which should implement the `CanActivate` interface.
+We can add one or several checking to decide if we want to allow a user to navigate to the component, where the navigation can be from the address bar, or through hyperlink, or through routerlink. But these checking don’t apply to the situation that the component is used through custom tag. To add these checking, we need to introduce the so-called guard class, which should implement the `CanActivate` interface.
+```javascript
+// in the routes setting
+{ path: 'comp3', component: Comp3Component, canActivate: [AuthGuardService] }
+```
+```javascript
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthGuardService implements CanActivate {
+  canActivate(): boolean {
+    return false;
+  }
+}
+```
+whether user can navigate to the component depends on if the `canActivate` method of the guard returns true. Often the application needs to contact server in order to make this decision. Then this method can return an `Observable<bool>` instead of `boolean`, and the app would wait until the observable completes to navigate to the component:
+```javascript
+canActivate(): Observable<boolean> {
+  return timer(5000).pipe(  // imagine here we instead making a http call to server
+    map(() => { return false;})
+  );
+}
+```
+Sometime we can make a decision immediately in some situation but have to contact server in some other situation, then we can simply make the method to return `boolean | Observable<boolean>`.
 
+Notice the guard runs when user try to navigate to the component (e.g. clicking the link). It does not run when the page shows a link to this component. If we want to hide the link when the component is not accessible, see the discussion in
+   
 ### Resources
 * Ryan Chenkie, [Angular Authentication: Using Route Guards](https://medium.com/@ryanchenkie_40935/angular-authentication-using-route-guards-bf7a4ca13ae3)
 * https://stackoverflow.com/questions/48208127/how-to-navigate-to-a-new-page-using-angular-2
