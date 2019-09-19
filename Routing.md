@@ -89,6 +89,10 @@ navigateToComp3() { this.router.navigate(['/comp3']); }
 
 Every component corresponds to a custom tag, but not every component maps to a url path in routing. only those top-level component containers would be mapped.
 
+### Guard
+
+We can add one or several checkings to decide if we want to allow a user to navigate to the component, where the navigation can be from the address bar, or through hyperlink, or through routerlink. But these checkings don’t apply to the situation that the component is used through custom tag. To add these checkings, we need to introduce Guard class, which should implement the `CanActivate` interface.
+
 ### Resources
 * Ryan Chenkie, [Angular Authentication: Using Route Guards](https://medium.com/@ryanchenkie_40935/angular-authentication-using-route-guards-bf7a4ca13ae3)
 * https://stackoverflow.com/questions/48208127/how-to-navigate-to-a-new-page-using-angular-2
