@@ -12,7 +12,7 @@ ng serve -o
 ng generate module/component/service
 ```
 
-Notice what we created using `ng new` is an Angular workspace, which may contain multiple Angular projects. The src subfolder contains an Angular project, the e2e subfolder contains another Angular project.
+Notice what we create using `ng new` is an Angular workspace, which may contain multiple Angular projects. The src sub-folder contains an Angular project, the e2e sub-folder contains another Angular project.
 
 Use `Input` decorator to members whose values is passed from parent component
 ```html
@@ -29,14 +29,14 @@ routerLink vs href
 vs
 <a href="/heroes">Heroes</a>
 ```
-href is html anchor tag attribute to navigate to another page. Here a new page will be loaded. RouterLink is used to achieve the same functionality but angular 2 or above are single page applications, where the page should not reload. RouterLink navigates to new Url and the component is rendered in place of routeroutlet without reloading the page. https://www.quora.com/What-is-the-difference-between-the-href-and-routerLink
+href is html anchor tag attribute to navigate to another page. Here a new page will be loaded. RouterLink is used to achieve the same functionality but angular 2 or above are single page applications, where the page should not reloaded. RouterLink navigates to new Url and the component is rendered in place of router-outlet without reloading the page. https://www.quora.com/What-is-the-difference-between-the-href-and-routerLink
 
 ```html
 <li *ngFor="let hero of heroes$ | async" >
 ```
 The trailing $ sign of heroes$ is a convention that indicates it is an Observable, not an array. https://angular.io/guide/rx-library
 
-This application does not synchronize hero list at client. Every time user switch the tab, a new http request to sent out to server to get the new hero list.
+This application does not synchronize hero list at client side. Every time user switches tab, a new http request is sent out to server to get the new hero list.
 ```javascript
 ngOnInit() {
     this.getHeroes();
