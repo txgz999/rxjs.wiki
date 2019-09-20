@@ -136,7 +136,11 @@ Often the decision of if a user can navigate to a component is not just based on
 
 ### Route Guard vs Http Interceptor
 
-We often use both guard and interceptor, how do we properly divide their duty?
+We often use both guard and interceptor, and both can be used for secure the application, then how do we properly divide their duty? 
+* first of all, we would introduce a service to support both of them, so these two objects can concentrate on their main duties. We call this service auth service
+* user identity can be two levels: at the lower level, there is a token that identifies the user. It is encrypted and client side cannot deciper it’s content. Then there is a higher level userdata which contains username and roles
+* only auth service knows both level of user identity, and how to contact server to get them (e.g. how to request server to generate token from submitted username and password, how to request server to generate token from forms authentication ticket)
+
 * we normally hold user info such as token (which represents authentication), user name and roles at client side, checking roles and authentication should be the duty of the guard. If token is missing or user data is not available, we may try to retrieve them from server if possible. If the information is still not available, we may Prompt user to login first
 * the interceptor should be responsible to modify http request, e.g. add token to the bearer header
 * when the http request fails, the interceptor should handle the error if possible. Say if the token is invalid, it may try to get a new token then try to send the request again; or if not possible take user to login page. This part might be similar to what guard does, but it happens in a different situation. Moreover, the interceptor should not care about user info like roles, it should only care about token. Or for some other error say 500 Server errors, redirect user to an error message page
