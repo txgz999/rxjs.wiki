@@ -137,7 +137,7 @@ Often the decision of if a user can navigate to a component is not just based on
 ### Route Guard vs Http Interceptor
 
 We often use both guard and interceptor, and both can be used for secure the application, then how do we properly divide their duty? 
-* first of all, we would introduce a service to support both of them, so these two objects can concentrate on their main duties. We call this service auth service
+* first of all, we would introduce a service as a backbone to support both of them, so these two objects can be the first tier with handling user actions as their main duties. We call this service auth service
 * user identity consists of two levels: at the lower level, there is a bearer token that identifies the user. It is encrypted and client side cannot decipher it’s content. Then there is a higher level userdata which contains username and roles
 * only auth service knows both levels of user identity, and how to contact server to get them (e.g. how to request server to generate token from submitted username and password, how to request server to generate token from forms authentication ticket), it should contain the following methods:
   * ensureUser: if no token, request server to generate one from ticket; then if no userdata, request server to retrieve userdata from token. Finally return token and userdata
