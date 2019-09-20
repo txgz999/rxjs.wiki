@@ -139,11 +139,14 @@ Often the decision of if a user can navigate to a component is not just based on
 We often use both guard and interceptor, and both can be used for secure the application, then how do we properly divide their duty? 
 * first of all, we would introduce a service to support both of them, so these two objects can concentrate on their main duties. We call this service auth service
 * user identity can be two levels: at the lower level, there is a token that identifies the user. It is encrypted and client side cannot deciper it’s content. Then there is a higher level userdata which contains username and roles
-* only auth service knows both level of user identity, and how to contact server to get them (e.g. how to request server to generate token from submitted username and password, how to request server to generate token from forms authentication ticket)
-
-* we normally hold user info such as token (which represents authentication), user name and roles at client side, checking roles and authentication should be the duty of the guard. If token is missing or user data is not available, we may try to retrieve them from server if possible. If the information is still not available, we may Prompt user to login first
-* the interceptor should be responsible to modify http request, e.g. add token to the bearer header
-* when the http request fails, the interceptor should handle the error if possible. Say if the token is invalid, it may try to get a new token then try to send the request again; or if not possible take user to login page. This part might be similar to what guard does, but it happens in a different situation. Moreover, the interceptor should not care about user info like roles, it should only care about token. Or for some other error say 500 Server errors, redirect user to an error message page
+* only auth service knows both level of user identity, and how to contact server to get them (e.g. how to request server to generate token from submitted username and password, how to request server to generate token from forms authentication ticket), it should contain the following methods:
+  * ensureUser: if no token, request server to generate one from ticket; then if no userdata, request server to retrieve userdata from token. Finally return tomen and userdata
+  * refreshUser: abandon the current token and userdata if exist, then call ensureUser to return new data
+  * redirectToLogin: take user to the login page
+* the guard only knows about the userdata (e.g. auth guard cares only username, Role guard cares only roles).  Every time it is invoked, it asks auth service to ensure userdata first. If userdata is missing or not meet the requirement, return false to prevent user entering the route
+* the interceptor also calls the auth service to ensure userdata, then add the bearer token to the auth header
+* the interceptor may include a retry attempt 
+* the interceptor also handles response error. If the response status is 400, which means user is not authenticated, ask the auth service to take user to the login page. If the response status is 401, which means the token is not valid, call auth service to refresh user, then try to send the original request one more time. If the response code is 500, which means if is a server side error, take user to a error message page or directly show user the error. If the response code is 404, which means client sends a request to a nonexistent endpoint, may take user to home page
 
 ### PathMatch
 ```javascript
