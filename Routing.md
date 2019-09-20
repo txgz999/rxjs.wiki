@@ -138,9 +138,9 @@ Often the decision of if a user can navigate to a component is not just based on
 
 We often use both guard and interceptor, and both can be used for secure the application, then how do we properly divide their duty? 
 * first of all, we would introduce a service to support both of them, so these two objects can concentrate on their main duties. We call this service auth service
-* user identity can be two levels: at the lower level, there is a token that identifies the user. It is encrypted and client side cannot deciper it’s content. Then there is a higher level userdata which contains username and roles
-* only auth service knows both level of user identity, and how to contact server to get them (e.g. how to request server to generate token from submitted username and password, how to request server to generate token from forms authentication ticket), it should contain the following methods:
-  * ensureUser: if no token, request server to generate one from ticket; then if no userdata, request server to retrieve userdata from token. Finally return tomen and userdata
+* user identity consists of two levels: at the lower level, there is a bearer token that identifies the user. It is encrypted and client side cannot decipher it’s content. Then there is a higher level userdata which contains username and roles
+* only auth service knows both levels of user identity, and how to contact server to get them (e.g. how to request server to generate token from submitted username and password, how to request server to generate token from forms authentication ticket), it should contain the following methods:
+  * ensureUser: if no token, request server to generate one from ticket; then if no userdata, request server to retrieve userdata from token. Finally return token and userdata
   * refreshUser: abandon the current token and userdata if exist, then call ensureUser to return new data
   * redirectToLogin: take user to the login page
 * the guard only knows about the userdata (e.g. auth guard cares only username, Role guard cares only roles).  Every time it is invoked, it asks auth service to ensure userdata first. If userdata is missing or not meet the requirement, return false to prevent user entering the route
