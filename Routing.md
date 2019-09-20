@@ -146,7 +146,11 @@ We often use both guard and interceptor, and both can be used for secure the app
 * the guard only knows about the userdata (e.g. auth guard cares only username, Role guard cares only roles).  Every time it is invoked, it asks auth service to ensure userdata first. If userdata is missing or not meet the requirement, return false to prevent user entering the route
 * the interceptor also calls the auth service to ensure userdata, then add the bearer token to the auth header
 * the interceptor may include a retry attempt 
-* the interceptor also handles response error. If the response status is 400, which means user is not authenticated, ask the auth service to take user to the login page. If the response status is 401, which means the token is not valid, call auth service to refresh user, then try to send the original request one more time. If the response code is 500, which means if is a server side error, take user to a error message page or directly show user the error. If the response code is 404, which means client sends a request to a nonexistent endpoint, may take user to home page
+* the interceptor also handles response error. 
+  * If the response status is 400, which means user is not authenticated, ask the auth service to take user to the login page 
+  * If the response status is 401, which means the token is not valid, call auth service to refresh user, then try to send the original request one more time
+  * If the response code is 404, which means client sends a request to a nonexistent endpoint, may take user to home page
+  * If the response code is 500, which means if is a server side error, take user to a error message page or directly show user the error
 
 ### PathMatch
 ```javascript
