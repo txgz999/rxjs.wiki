@@ -1,3 +1,6 @@
+### Interceptor
+* Michael Karen, [Top 10 ways to use Interceptors in Angular](https://blog.angularindepth.com/top-10-ways-to-use-interceptors-in-angular-db450f8a62d6)
+
 ### Redux
 * [Tutorial: Building Redux in TypeScript with Angular](https://blog.ng-book.com/introduction-to-redux-with-typescript-and-angular-2/)
 * [Angular Service Layers: Redux, RxJs and Ngrx Store - When to Use a Store And Why?](https://blog.angular-university.io/angular-2-redux-ngrx-rxjs/)
