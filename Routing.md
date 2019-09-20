@@ -26,9 +26,9 @@ const routes: Routes = [
     { path: 'comp1', component: Comp1Component }
 ];
 ```
-then when we navigate to localhost:4200/comp1, the screen display the content defined in app.component.html, with the placeholder `router-outlet` shows the content defined in comp1.component.html. outlet 在这里的意思是出口。
+then when we navigate to localhost:4200/comp1, the screen displays the content defined in app.component.html, with the placeholder `router-outlet` shows the content defined in comp1.component.html. 在这里 outlet 是出口的意思。
 
-When we navigate to http://localhost:4200/comp1, would browser send requests to web server? It depends. Say the browser currently displays the page http://localhost:4200
+When we navigate to http://localhost:4200/comp1, would browser send requests to web server to get content? It depends. Say the browser currently displays the page http://localhost:4200
 * if we navigate to http://localhost:4200/comp1 from the address bar, then requests to server would be sent, although most of responses would be 302 Not Modified
 * if that page has a normal hyperlink `<a href="/comp1">Go to Component 1</a>`, then clicking it would generate requests to server
 * if that page has a routerLink: `<a routerLink="/comp1">Go to Component 1</a>`, then clicking it would not generate any request to server
