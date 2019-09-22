@@ -71,6 +71,7 @@ t2$.subscribe(x=>console.log(x));
 * J Stepanyan, [The magic of RXJS sharing operators and their differences](https://itnext.io/the-magic-of-rxjs-sharing-operators-and-their-differences-3a03d699d255)
 * Hallstein Brotan, [Angular pitfall: Multiple HTTP requests with RxJS and observable$ | async](https://blog.novanet.no/angular-pitfall-multiple-http-requests-with-rxjs-and-observable-async/)
 * https://stackoverflow.com/questions/47354327/angular-httpclient-multiple-calls
+* https://medium.com/@luukgruijs/understanding-hot-vs-cold-observables-62d04cf92e03
 * Ben Leah, [Hot vs Cold Observables](https://medium.com/@benlesh/hot-vs-cold-observables-f8094ed53339)
 
 ### forkJoin
