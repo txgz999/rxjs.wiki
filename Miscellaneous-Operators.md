@@ -8,17 +8,25 @@ const user$ = this.http.get<any>('https://api.github.com/users/hbrotan');
 user$.subscribe(x=>console.log(x.name));
 user$.subscribe(x=>console.log(x.avatar_url));
 ```
-where `http` is instance of HttpClient, injected in the constructor of the component. This code would make two http requests because `user$` is a code observable, i.e. it produces data independently for each subscriber. We can covert it to a hot observable using the share operator, then the code would make only one http request:
+where `http` is instance of HttpClient, injected in the constructor of the component. This code would make two http requests because `user$` is a cold observable, i.e. it produces data once for each subscriber. We can covert it to a hot observable using the share operator, then the code would make only one http request:
 ```javascript
 const user$ = this.http.get<any>('https://api.github.com/users/hbrotan')
                   .pipe(share());
 user$.subscribe(x=>console.log(x.name));
 user$.subscribe(x=>console.log(x.avatar_url));
 ```
-One may wonder if a http request would be send out when the subscribe method is called the first time. If that is the case, how would the second call to the subscribe method know it can use the response of the http request made by the first subscribe call? Actually the call to subscribe does not trigger the http request immediately. The reason is the HttpClient.get method just place a XMLHttprequest on the macro task queue, the browser has to finishes all the code on the stack (e.g. that 3 lines of code) before being able to move the task of calling XMLHttpRequest from task queue to stack and then execute it. Therefore at that time both subscribe method call have been executed, so the browser at that time knows these two calls can share one http request.
+One may wonder if a http request would be sent out when the subscribe method is called the first time. If that is the case, how would the second call to the subscribe method know it can use the response of the http request made by the first subscribe call? Actually the call to subscribe does not trigger the http request immediately. The reason is the HttpClient.get method just place a XMLHttprequest on the macro task queue, the browser has to finishes all the code on the stack (e.g. that 3 lines of code) before being able to move the task of calling XMLHttpRequest from task queue to stack and then execute it. Therefore at that time both subscribe method call have been executed, so the browser at that time knows these two calls can share one http request.
 
 We can imagine the process using the following image: Those 3 lines of code are placed on the stack and then executed first; during these calls, the invoke of XMLHttpRequest are placed on task queue; they are not moved to stack to execute before all those 3 lines get executed.
 ![](https://i0.wp.com/cdn-images-1.medium.com/max/1600/1*7GXoHZiIUhlKuKGT22gHmA.png?zoom=3.5&resize=652%2C492&ssl=1)
+
+Notice `share` should be used after the cold observable has been defined, like the following
+
+
+Or at the end of the definition, like the following 
+
+But not in the middle of the definition, like the following
+
 
 * J Stepanyan, [The magic of RXJS sharing operators and their differences](https://itnext.io/the-magic-of-rxjs-sharing-operators-and-their-differences-3a03d699d255)
 * Hallstein Brotan, [Angular pitfall: Multiple HTTP requests with RxJS and observable$ | async](https://blog.novanet.no/angular-pitfall-multiple-http-requests-with-rxjs-and-observable-async/)
