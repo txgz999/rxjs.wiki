@@ -21,12 +21,35 @@ We can imagine the process using the following image: Those 3 lines of code are 
 ![](https://i0.wp.com/cdn-images-1.medium.com/max/1600/1*7GXoHZiIUhlKuKGT22gHmA.png?zoom=3.5&resize=652%2C492&ssl=1)
 
 Notice `share` should be used after the cold observable has been defined, like the following
-
-
-Or at the end of the definition, like the following 
-
+```javascript
+const t$ = timer(1000).pipe(
+  map(()=> Math.random())
+);
+const t2$ = t$.pipe( share() );
+// the following two lines produce the same value
+t2$.subscribe(x=>console.log(x));
+t2$.subscribe(x=>console.log(x));
+```
+Or at the end of the definition, like the following
+```javascript
+const t$ = timer(1000).pipe(
+  map(()=> Math.random()),
+  share()
+);
+// the following two lines produce the same value
+t$.subscribe(x=>console.log(x));
+t$.subscribe(x=>console.log(x));
+```
 But not in the middle of the definition, like the following
-
+```javascript
+const t$ = timer(1000).pipe(
+  share(),
+  map(()=> Math.random())
+);
+// the following two lines produce different values
+t$.subscribe(x=>console.log(x));
+t$.subscribe(x=>console.log(x));
+```
 
 * J Stepanyan, [The magic of RXJS sharing operators and their differences](https://itnext.io/the-magic-of-rxjs-sharing-operators-and-their-differences-3a03d699d255)
 * Hallstein Brotan, [Angular pitfall: Multiple HTTP requests with RxJS and observable$ | async](https://blog.novanet.no/angular-pitfall-multiple-http-requests-with-rxjs-and-observable-async/)
