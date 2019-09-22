@@ -20,7 +20,7 @@ One may wonder if a http request would be sent out when the subscribe method is 
 We can imagine the process using the following image: Those 3 lines of code are placed on the stack and then executed first; during these calls, the invoke of XMLHttpRequest are placed on task queue; they are not moved to stack to execute before all those 3 lines get executed.
 ![](https://i0.wp.com/cdn-images-1.medium.com/max/1600/1*7GXoHZiIUhlKuKGT22gHmA.png?zoom=3.5&resize=652%2C492&ssl=1)
 
-Notice `share` operator convert cold observable to hot observable, but other operators may convert hot observable to cold observable. So `share` should be called in the proper place, e.g.
+Notice `share` operator converts cold observable to hot observable, but other operators may convert hot observable to cold observable. So `share` should be called in the proper place, e.g.
 * the following code prints the same value twice
 ```javascript
 const t$ = timer(1000).pipe(
