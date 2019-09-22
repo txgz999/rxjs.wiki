@@ -20,35 +20,52 @@ One may wonder if a http request would be sent out when the subscribe method is 
 We can imagine the process using the following image: Those 3 lines of code are placed on the stack and then executed first; during these calls, the invoke of XMLHttpRequest are placed on task queue; they are not moved to stack to execute before all those 3 lines get executed.
 ![](https://i0.wp.com/cdn-images-1.medium.com/max/1600/1*7GXoHZiIUhlKuKGT22gHmA.png?zoom=3.5&resize=652%2C492&ssl=1)
 
-Notice `share` should be used after the cold observable has been defined, like the following
+Notice `share` operator convert cold observable to hot observable, but other operators may convert hot observable to cold observable. So `share` should be called in the proper place, e.g.
+* the following code prints the same value twice
 ```javascript
 const t$ = timer(1000).pipe(
   map(()=> Math.random())
 );
 const t2$ = t$.pipe( share() );
-// the following two lines produce the same value
 t2$.subscribe(x=>console.log(x));
 t2$.subscribe(x=>console.log(x));
 ```
-Or at the end of the definition, like the following
+* the following code prints the same value twice
 ```javascript
 const t$ = timer(1000).pipe(
   map(()=> Math.random()),
   share()
 );
-// the following two lines produce the same value
 t$.subscribe(x=>console.log(x));
 t$.subscribe(x=>console.log(x));
 ```
-But not in the middle of the definition, like the following
+* the following code prints two different values
 ```javascript
 const t$ = timer(1000).pipe(
   share(),
   map(()=> Math.random())
 );
-// the following two lines produce different values
 t$.subscribe(x=>console.log(x));
 t$.subscribe(x=>console.log(x));
+```
+* the following code prints two different values
+```javascript
+var t$ = timer(1000).pipe(
+  share()
+);
+const t2$ = t$.pipe(map(()=> Math.random()));
+t2$.subscribe(x=>console.log(x));
+t2$.subscribe(x=>console.log(x));
+```
+* the following code prints one value first, then two different values
+```javascript
+var t$ = timer(1000).pipe(
+  tap(()=>console.log('t', Math.random()))
+  share()
+);
+const t2$ = t$.pipe(map(()=> Math.random()));
+t2$.subscribe(x=>console.log(x));
+t2$.subscribe(x=>console.log(x));
 ```
 
 * J Stepanyan, [The magic of RXJS sharing operators and their differences](https://itnext.io/the-magic-of-rxjs-sharing-operators-and-their-differences-3a03d699d255)
