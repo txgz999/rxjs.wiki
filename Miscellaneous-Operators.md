@@ -4,7 +4,7 @@
 
 ```javascript
 const asyncTask$ = timer(1000).pipe(
-  tap(()=>console.log('t', Date.now()))
+  tap(()=>console.log('t', Date.now())) // when would this statement get executed?
 );
 
 // asyncTask$ never executed
