@@ -1,3 +1,32 @@
+### delayWhen
+
+```javascript
+const asyncTask$ = timer(1000).pipe(
+  tap(()=>console.log('t', Date.now()))
+);
+
+// asyncTask$ never executed
+timer(1000).pipe(
+  tap(()=>asyncTask$)
+).subscribe(value=>{
+   console.log('s', value, Date.now());
+});
+
+// asyncTask$ is executed after subscription function called
+timer(1000).pipe(
+  tap(()=>asyncTask$.subscribe(()=>{}))
+).subscribe(value=>{
+   console.log('s', value, Date.now());
+});
+
+// asyncTask$ is executed before subscription function called
+timer(1000).pipe(
+  delayWhen(()=>asyncTask$)
+).subscribe(value=>{
+   console.log('s', value, Date.now());
+});
+```
+
 ### share
 
 The share operator belongs to the category of multicasting operators. It can convert observable from cold to hot, i.e. from unicasting to multicasting.
