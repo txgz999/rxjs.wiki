@@ -1,6 +1,6 @@
 ### delayWhen
 
-`delayWhen` has similarity to `tap` in the sense that both remit source values, but `tap` only does synchrous task, whereas `delayWhen` can perform an asynchronous work and wait for it to finish before remitting source value. See the discussion in https://stackoverflow.com/questions/53306698/asynchronous-equivalent-to-tap-in-rxjs.
+`delayWhen` and `tap` both are utility operators. They have a similarity that both remit source values, but `tap` only does synchrous task, whereas `delayWhen` can perform an asynchronous work and wait for it to finish before remitting source value. See the discussion in https://stackoverflow.com/questions/53306698/asynchronous-equivalent-to-tap-in-rxjs.
 
 ```javascript
 const asyncTask$ = timer(1000).pipe(
