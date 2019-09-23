@@ -7,21 +7,21 @@ const asyncTask$ = timer(1000).pipe(
   tap(()=>console.log('t', Date.now())) // when would this statement get executed?
 );
 
-// asyncTask$ never executed
+// that statement never executed
 timer(1000).pipe(
   tap(()=>asyncTask$)
 ).subscribe(value=>{
    console.log('s', value, Date.now());
 });
 
-// asyncTask$ is executed after subscription function called
+// that statement is executed after subscription function called
 timer(1000).pipe(
   tap(()=>asyncTask$.subscribe(()=>{}))
 ).subscribe(value=>{
    console.log('s', value, Date.now());
 });
 
-// asyncTask$ is executed before subscription function called
+// that statement is executed before subscription function called
 timer(1000).pipe(
   delayWhen(()=>asyncTask$)
 ).subscribe(value=>{
