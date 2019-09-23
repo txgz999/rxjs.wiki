@@ -1,5 +1,7 @@
 ### delayWhen
 
+`delayWhen` has similarity to `tap` in the sense that both remit source values, but `tap` only does synchrous task, whereas `delayWhen` can perform an asynchronous work and wait for it to finish before remitting source value.
+
 ```javascript
 const asyncTask$ = timer(1000).pipe(
   tap(()=>console.log('t', Date.now()))
