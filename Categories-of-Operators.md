@@ -22,15 +22,16 @@ create multiple observables from single source observable, reemit source values:
 groupBy, partition, window, windowCount, windowTime, windowToggle, windowWhen
 
 ### Join operators
-create one observable from multiple source variables, reemit some of the source values: 
-concat, merge, race
+create one observable from multiple source variables, reemit source values: 
+* concat, merge, race
+Normally these source emit the same type of values
 
 ### Combine operators
 create observable for multiple source variables, combine values from different sources together and emit:
 * combine values as array: combineLatest, forkJoin, zip
 
 ### Transformation operators
-transform source values and emits the transformed value
+transform source values and emits the transformed values
 * create a single observable from a single source observable, transform individual source value then emit: map, mapTo, pluck
 * create a single observable from a single source observable, emit multiple values from each source values: expand
 * create a single observable from a single source observable, combine adjacent values into array and emit: buffer, bufferCount, bufferWhen, bufferTime
