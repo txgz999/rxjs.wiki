@@ -122,6 +122,43 @@ new Observable(subscriber => {
 myinterval(1000).pipe(take(5)).subscribe(x=>console.log(x));
 ```
 
+##### concat
+```javascript
+const myconcat = (o1: Observable<any>, o2: Observable<any>) => new Observable(subscriber => {
+    var s2;
+    var s1 = o1.subscribe({
+      next: r => {
+        subscriber.next(r);    
+      },
+      error: err => {
+        subscriber.error(err);         
+      },
+      complete: () => {
+        s2 = o2.subscribe({
+          next: r => {
+            subscriber.next(r);    
+          },
+          error: err => {
+            subscriber.error(err);         
+          },
+          complete: () => {
+            subscriber.complete(); 
+          }
+        });        
+      }
+    });
+    return () => {
+        s1.unsubscribe();
+        if (s2) s2.unsubscribe();
+    };
+});
+
+const getPostOne$ = timer(3000).pipe( mapTo({id: 1}) );
+const getPostTwo$ = timer(3000).pipe( mapTo({id: 2}) );
+
+myconcat(getPostOne$, getPostTwo$).subscribe(res => console.log(res));
+```
+
 ##### race
 Next is my version of `race`, a join creation operator:
 ```javascript
