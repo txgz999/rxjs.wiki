@@ -124,7 +124,8 @@ myinterval(1000).pipe(take(5)).subscribe(x=>console.log(x));
 
 ##### concat
 ```javascript
-const myconcat = (o1: Observable<any>, o2: Observable<any>) => new Observable(subscriber => {
+const myconcat = (o1: Observable<any>, o2: Observable<any>) => 
+  new Observable(subscriber => {
     var s2;
     var s1 = o1.subscribe({
       next: r => {
