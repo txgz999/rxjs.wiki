@@ -109,7 +109,7 @@ When that is called, the unsubscribe function returned by the subscribe function
 ##### interval
 ```javascript
 // a creation operator creates obseravables from non-observables
-let myinterval = (n: number) => 
+const myinterval = (n: number) => 
 new Observable(subscriber => {
   let x = 0;
   let timer = setInterval(()=> {
@@ -158,7 +158,7 @@ myrace(obs3, obs1, obs2)
 ### Pipable Operators
 ```javascript
 // a pipable operator maps observable to observable
-let double = () => (observable: Observable<number>) => 
+const double = () => (observable: Observable<number>) => 
 new Observable(subscriber => {
   observable.subscribe(x=> {
     subscriber.next(2*x);
@@ -271,7 +271,7 @@ Should we have a `raceAll` operator? The following is my version:
 const myraceall = () => 
 (sources: Observable<Observable<any>>) =>
 new Observable(subscriber => {
-  const subscriptions = new Set<Subscription>(); 
+  const subscriptions = new Subscription(); 
   let winner = null;
   sources.forEach(source => {
     subscriptions.add(source.subscribe(z => {
@@ -283,9 +283,7 @@ new Observable(subscriber => {
   });
 
   return () => {
-    subscriptions.forEach(sub => {
-      sub.unsubscribe();    
-    });
+    subscriptions.unsubscribe();    
   };
 });
 of(1,3,5,7,9).pipe(
@@ -293,7 +291,8 @@ of(1,3,5,7,9).pipe(
   myraceall()   
 ).subscribe(x => console.log(x));
 ```
-
+Notice one `Subscription` object can actually holds multiple of such objects, and all of them can be unsubscribed together. For details see https://blog.angularindepth.com/the-best-way-to-unsubscribe-rxjs-observable-in-the-angular-applications-d8f9aa42f6a0.
+ 
 ##### timestamp
 Next is my implementation of timestamp, a utility operator:
 ```javascript
